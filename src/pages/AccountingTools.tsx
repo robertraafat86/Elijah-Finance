@@ -1,4 +1,5 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -60,6 +61,20 @@ export default function AccountingTools() {
       ref.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
+
+  const location = useLocation();
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const requestedTool = (params.get('tool') || location.hash.replace('#', '')).toLowerCase().trim();
+    if (!requestedTool) return;
+    const targetRef = getRef(requestedTool);
+    if (targetRef) {
+      const timer = window.setTimeout(() => {
+        scrollToRef(targetRef);
+      }, 150);
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.search, location.hash]);
 
   const toolsData: ToolItem[] = [
     {
@@ -180,6 +195,7 @@ export default function AccountingTools() {
           return (
             <div
               key={tool.id}
+              id={tool.id}
               ref={ref}
               className="scroll-mt-24"
             >

@@ -130,7 +130,7 @@ export default function Navbar({
       {/* 1. Desktop Sleek Content Header Bar */}
       <header
         className={cn(
-          "hidden lg:flex fixed top-0 left-0 right-0 h-16 bg-white/92 dark:bg-[#0B1B3B]/92 backdrop-blur-md border-b border-[#E2E6EE] dark:border-[#1E2F52] z-35 transition-all duration-300 select-none",
+          "hidden lg:flex fixed top-0 left-0 right-0 h-16 bg-white/92 dark:bg-[#0B1B3B]/92 backdrop-blur-md border-b border-[#E2E6EE] dark:border-[#1E2F52] z-35 transition-all duration-300 select-none print:hidden",
           isRtl 
             ? (isCollapsed ? "mr-20" : "mr-80") 
             : (isCollapsed ? "ml-20" : "ml-80")
@@ -263,7 +263,7 @@ export default function Navbar({
       </header>
 
       {/* 2. Mobile Compact Logo & Menu Bar */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#0B1B3B]/95 backdrop-blur-md border-b border-[#E2E6EE] dark:border-[#1E2F52] z-45 px-4 flex items-center justify-between shadow-sm select-none">
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#0B1B3B]/95 backdrop-blur-md border-b border-[#E2E6EE] dark:border-[#1E2F52] z-45 px-4 flex items-center justify-between shadow-sm select-none print:hidden">
         <Link to="/" className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-lg bg-[#0B1B3B] dark:bg-white/10 p-1 flex items-center justify-center shrink-0 border border-[#C69C4D]/30">
             <img src={LOGO_URL} alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />

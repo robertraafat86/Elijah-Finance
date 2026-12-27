@@ -37,7 +37,7 @@ const InstallPWA: React.FC = () => {
         initial={{ opacity: 0, y: 50, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 50, scale: 0.9 }}
-        className="fixed bottom-24 left-6 right-6 md:left-auto md:right-8 md:w-96 z-[100]"
+        className="fixed bottom-24 left-6 right-6 md:left-auto md:right-8 md:w-96 z-[100] print:hidden"
       >
         <div className="bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden relative">
           <button 

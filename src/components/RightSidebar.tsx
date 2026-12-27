@@ -851,7 +851,7 @@ export default function RightSidebar({
       {/* 1. Desktop Persistent Right Sidebar */}
       <aside 
         className={cn(
-          "hidden lg:block fixed top-0 bottom-0 z-40 transition-all duration-300 shadow-[0_10px_40px_-20px_rgba(11,27,59,0.2)]",
+          "hidden lg:block fixed top-0 bottom-0 z-40 transition-all duration-300 shadow-[0_10px_40px_-20px_rgba(11,27,59,0.2)] print:hidden",
           isRtl ? "right-0" : "left-0",
           isCollapsed ? "w-20" : "w-80"
         )}

@@ -27,6 +27,7 @@ const Inventory = lazy(() => import('./pages/Inventory'));
 const BankReconciliation = lazy(() => import('./pages/BankReconciliation'));
 const InternalAudit = lazy(() => import('./pages/InternalAudit'));
 const AccountingPortal = lazy(() => import('./pages/AccountingPortal'));
+const KnowledgeTopicDetail = lazy(() => import('./pages/KnowledgeTopicDetail'));
 const TaxAccounting = lazy(() => import('./pages/TaxAccounting'));
 const CustomsDuties = lazy(() => import('./pages/CustomsDuties'));
 const ConstructionAccounting = lazy(() => import('./pages/ConstructionAccounting'));
@@ -162,7 +163,7 @@ export default function App() {
         {/* Dynamic margin shifted Content Body area */}
         <main 
           className={cn(
-            "flex-grow pt-16 px-0 transition-all duration-300 elijah-dark-scope", 
+            "flex-grow pt-16 px-0 transition-all duration-300 elijah-dark-scope print:pt-0 print:mr-0 print:ml-0", 
             layoutMarginClass
           )}
         >
@@ -194,6 +195,7 @@ export default function App() {
                   <Route path="/bank-reconciliation" element={<BankReconciliation />} />
                   <Route path="/internal-audit" element={<InternalAudit />} />
                   <Route path="/accounting-portal" element={<AccountingPortal />} />
+                  <Route path="/accounting-portal/topic/:topicId" element={<KnowledgeTopicDetail />} />
                   <Route path="/accounting/:sectionId" element={<AccountingMisc />} />
                   <Route path="/tax-accounting" element={<TaxAccounting />} />
                   <Route path="/customs-duties" element={<CustomsDuties />} />
@@ -235,7 +237,7 @@ export default function App() {
         </main>
 
         {/* Dynamic margin footer */}
-        <div className={cn("transition-all duration-300", layoutMarginClass)}>
+        <div className={cn("transition-all duration-300 print:hidden", layoutMarginClass)}>
           <Footer />
         </div>
 

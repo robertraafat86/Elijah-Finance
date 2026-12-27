@@ -43,7 +43,6 @@
     line-height: 1.7;
     overflow-x: clip;
     @apply bg-[#F8F9FB] text-[#1E293B] antialiased selection:bg-[#C69C4D]/25 selection:text-[#0B1B3B] dark:bg-[#071126] dark:text-slate-100;
-    direction: rtl;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -81,7 +80,7 @@
   }
 
   th {
-    @apply bg-[#F2F4F8] dark:bg-[#102246] text-[#0B1B3B] dark:text-[#DFB86B] font-bold text-xs px-5 py-4 text-right border-b border-[#E2E6EE] dark:border-[#1E2F52];
+    @apply bg-[#F2F4F8] dark:bg-[#102246] text-[#0B1B3B] dark:text-[#DFB86B] font-bold text-xs px-5 py-4 text-start border-b border-[#E2E6EE] dark:border-[#1E2F52];
   }
 
   td {
@@ -281,8 +280,8 @@
   border-color: #1e2f52 !important;
 }
 
-/* Keep explicit white backgrounds inside gold/light badge buttons legible */
-.dark .elijah-dark-scope [class*="bg-[#C69C4D]"] {
+/* Keep solid gold badge buttons legible in dark mode without affecting /10, /15, or hover: utilities */
+.dark .elijah-dark-scope .bg-\[\#C69C4D\]:not([class*="dark:text-"]) {
   color: #0b1b3b !important;
 }
 

@@ -92,6 +92,11 @@ export default function SEOManager() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    // Allow KnowledgeTopicDetail to manage dynamic per-topic title & description
+    if (pathname.startsWith('/accounting-portal/topic/')) {
+      return;
+    }
+
     const metadata = METADATA_MAP[pathname] || METADATA_MAP['/'];
     
     // Update Title
