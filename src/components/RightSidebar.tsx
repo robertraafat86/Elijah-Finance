@@ -1135,14 +1135,14 @@ export default function RightSidebar({
 
                   <div className="flex-1 overflow-y-auto p-6 space-y-6 text-right select-none">
                     {/* Visual Mode Selector */}
-                    <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-150 dark:border-slate-700/60 space-y-4 shadow-sm">
-                      <h5 className="font-black text-xs text-slate-800 dark:text-neutral-100">مظهر النظام المالي:</h5>
+                    <div className="bg-white dark:bg-[#0D1B36] p-5 rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] space-y-4 shadow-sm">
+                      <h5 className="font-black text-xs text-[#0B1B3B] dark:text-slate-100">مظهر النظام المالي:</h5>
                       <div className="grid grid-cols-2 gap-3 text-center">
                         <button 
                           onClick={() => { if(isDarkMode) toggleDarkMode(); }}
                           className={cn(
                             "p-3.5 rounded-xl border font-bold text-xs flex flex-col items-center gap-1.5 transition-all cursor-pointer",
-                            !isDarkMode ? "bg-blue-50/70 border-blue-200 text-blue-600" : "bg-slate-50 border-slate-150 text-slate-600 hover:bg-slate-100 dark:bg-slate-900 dark:border-slate-800 dark:text-neutral-300"
+                            !isDarkMode ? "bg-[#0B1B3B] border-[#0B1B3B] text-[#DFB86B]" : "bg-slate-50 border-[#E2E6EE] text-slate-700 hover:bg-slate-100 dark:bg-[#0A162D] dark:border-[#1E2F52] dark:text-slate-300"
                           )}
                         >
                           <Sun className="w-4 h-4" />
@@ -1152,7 +1152,7 @@ export default function RightSidebar({
                           onClick={() => { if(!isDarkMode) toggleDarkMode(); }}
                           className={cn(
                             "p-3.5 rounded-xl border font-bold text-xs flex flex-col items-center gap-1.5 transition-all cursor-pointer",
-                            isDarkMode ? "bg-blue-950/40 border-blue-900 text-blue-400" : "bg-slate-50 border-slate-150 text-slate-600 hover:bg-slate-100 dark:bg-slate-900 dark:border-slate-800 dark:text-neutral-300"
+                            isDarkMode ? "bg-[#C69C4D] border-[#C69C4D] text-[#0B1B3B]" : "bg-slate-50 border-[#E2E6EE] text-slate-700 hover:bg-slate-100 dark:bg-[#0A162D] dark:border-[#1E2F52] dark:text-slate-300"
                           )}
                         >
                           <Moon className="w-4 h-4" />
@@ -1162,12 +1162,12 @@ export default function RightSidebar({
                     </div>
 
                     {/* Font Size Modifier Card */}
-                    <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-150 dark:border-slate-700/60 space-y-4 shadow-sm">
+                    <div className="bg-white dark:bg-[#0D1B36] p-5 rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] space-y-4 shadow-sm">
                       <div className="flex justify-between items-center select-none">
-                        <span className="text-[10px] bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-extrabold px-2 py-1 rounded-lg">إمكانية الوصول</span>
-                        <h5 className="font-black text-xs text-slate-800 dark:text-neutral-100">مقياس حجم خطوط المنظومة:</h5>
+                        <span className="text-[10px] bg-[#C69C4D]/15 text-[#9F7A32] dark:text-[#DFB86B] font-extrabold px-2 py-1 rounded-md">إمكانية الوصول</span>
+                        <h5 className="font-black text-xs text-[#0B1B3B] dark:text-slate-100">مقياس حجم خطوط المنظومة:</h5>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-slate-450 dark:text-neutral-400 font-bold">
+                      <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
                         {isRtl 
                           ? "يمكنك تعديل حجم وقراءة نصوص المنظومة، الجداول والتقارير المالية لتسريع وسهولة المراجعة والتدقيق."
                           : "Modify system fonts, tables, and reporting scales seamlessly for rapid and easy auditing."}
@@ -1175,23 +1175,23 @@ export default function RightSidebar({
                       
                       <div className="grid grid-cols-3 gap-2">
                         <button
-                          onClick={() => setFontSizeScale(prev => Math.max(115, prev - 5))}
-                          className="p-3 bg-slate-50 border border-slate-150 hover:bg-slate-100 dark:bg-slate-900 dark:border-slate-800 dark:hover:bg-slate-800 rounded-xl font-black text-xs text-slate-700 dark:text-neutral-100 transition-all cursor-pointer text-center"
-                          title="تصغير الخط"
+                          onClick={() => setFontSizeScale(prev => Math.max(85, prev - 5))}
+                          className="p-3 bg-[#F8F9FB] border border-[#E2E6EE] hover:bg-[#EDF0F5] dark:bg-[#0A162D] dark:border-[#1E2F52] dark:hover:bg-[#132A54] rounded-xl font-black text-xs text-[#0B1B3B] dark:text-slate-100 transition-all cursor-pointer text-center"
+                          title={isRtl ? "تصغير الخط" : "Decrease font size"}
                         >
                           A -
                         </button>
                         <button
-                          onClick={() => setFontSizeScale(140)}
-                          className="p-3 bg-blue-50 border border-blue-200 hover:bg-blue-100 dark:bg-blue-950/40 dark:border-blue-900 dark:hover:bg-blue-900/60 rounded-xl font-extrabold text-xs text-blue-600 dark:text-blue-400 transition-all cursor-pointer text-center"
-                          title="إعادة ضبط الحجم"
+                          onClick={() => setFontSizeScale(100)}
+                          className="p-3 bg-[#0B1B3B] hover:bg-[#132A54] dark:bg-[#C69C4D] dark:hover:bg-[#DFB86B] border border-[#0B1B3B] dark:border-[#C69C4D] rounded-xl font-extrabold text-xs text-[#DFB86B] dark:text-[#0B1B3B] tabular-nums transition-all cursor-pointer text-center"
+                          title={isRtl ? "إعادة ضبط الحجم (100%)" : "Reset font size (100%)"}
                         >
                           {fontSizeScale}%
                         </button>
                         <button
-                          onClick={() => setFontSizeScale(prev => Math.min(175, prev + 5))}
-                          className="p-3 bg-slate-50 border border-slate-150 hover:bg-slate-100 dark:bg-slate-900 dark:border-slate-800 dark:hover:bg-slate-800 rounded-xl font-black text-xs text-slate-700 dark:text-neutral-100 transition-all cursor-pointer text-center"
-                          title="تكبير الخط"
+                          onClick={() => setFontSizeScale(prev => Math.min(130, prev + 5))}
+                          className="p-3 bg-[#F8F9FB] border border-[#E2E6EE] hover:bg-[#EDF0F5] dark:bg-[#0A162D] dark:border-[#1E2F52] dark:hover:bg-[#132A54] rounded-xl font-black text-xs text-[#0B1B3B] dark:text-slate-100 transition-all cursor-pointer text-center"
+                          title={isRtl ? "تكبير الخط" : "Increase font size"}
                         >
                           A +
                         </button>
@@ -1199,15 +1199,15 @@ export default function RightSidebar({
 
                       {/* Visual gauge bar */}
                       <div className="space-y-1">
-                        <div className="flex justify-between text-[9px] text-slate-400 font-bold px-1 select-none">
-                          <span>115%</span>
-                          <span>140% ({isRtl ? 'الافتراضي' : 'Default'})</span>
-                          <span>175%</span>
+                        <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold px-1 select-none tabular-nums">
+                          <span>85%</span>
+                          <span>100% ({isRtl ? 'الافتراضي' : 'Default'})</span>
+                          <span>130%</span>
                         </div>
-                        <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden relative">
+                        <div className="h-1.5 w-full bg-[#EDF0F5] dark:bg-[#0A162D] rounded-full overflow-hidden relative">
                           <div 
-                            className="h-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-350"
-                            style={{ width: `${((fontSizeScale - 115) / 60) * 100}%` }}
+                            className="h-full gold-gradient transition-all duration-300"
+                            style={{ width: `${Math.min(100, Math.max(0, ((fontSizeScale - 85) / 45) * 100))}%` }}
                           />
                         </div>
                       </div>

@@ -428,7 +428,7 @@ export default function ConstructionAccounting() {
                     <span>(-) ضرائب وتأمينات</span>
                     <span>(1,500)</span>
                   </div>
-                  <div className="flex justify-between p-4 bg-accent rounded-xl text-white font-bold text-lg mt-4">
+                  <div className="flex justify-between p-4 bg-[#C69C4D] rounded-xl text-[#0B1B3B] font-black text-lg mt-4 tabular-nums">
                     <span>صافي المبلغ المستحق للصرف</span>
                     <span>32,500</span>
                   </div>
@@ -579,9 +579,9 @@ export default function ConstructionAccounting() {
                   </div>
 
                   <div className="space-y-2 pt-2">
-                    <div className="p-4 bg-accent text-white rounded-2xl text-center shadow-lg shadow-accent/20">
-                      <p className="text-xs opacity-80 mb-1">صافي المبلغ المستحق للصرف</p>
-                      <p className="text-2xl font-bold">
+                    <div className="p-4 bg-[#C69C4D] text-[#0B1B3B] rounded-2xl text-center shadow-lg">
+                      <p className="text-xs font-bold opacity-85 mb-1">صافي المبلغ المستحق للصرف</p>
+                      <p className="text-2xl font-black tabular-nums">
                         {(extract.totalValue - extract.advanceDeduction - (extract.totalValue * (extract.retention / 100)) - (extract.totalValue * (extract.tax / 100))).toLocaleString()} ج.م
                       </p>
                     </div>
@@ -767,7 +767,7 @@ export default function ConstructionAccounting() {
                     </button>
                     <button 
                       onClick={() => window.print()}
-                      className="p-2 bg-white border border-gray-200 rounded-xl hover:bg-accent hover:text-white transition-all print:hidden" 
+                      className="p-2 bg-white border border-gray-200 rounded-xl hover:bg-[#0B1B3B] hover:text-[#DFB86B] transition-all print:hidden" 
                       title="طباعة"
                     >
                       <Printer className="w-4 h-4" />
@@ -888,17 +888,17 @@ export default function ConstructionAccounting() {
         </div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="max-w-3xl mx-auto space-y-10">
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight">
               هل تدير شركة مقاولات وتريد <span style={{ color: goldColor }}>تنظيم حساباتك؟</span>
             </h2>
-            <p className="text-white/80 text-xl">
+            <p className="text-slate-200 text-base md:text-lg">
               نحن متخصصون في تصميم النظم المحاسبية لشركات المقاولات وإدارة المستخلصات والضرائب باحترافية تضمن لك الرقابة الكاملة.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-accent text-white px-12 py-5 rounded-full font-bold text-xl hover:bg-blue-700 transition-all shadow-2xl">
+              <button className="bg-[#C69C4D] hover:bg-[#DFB86B] text-[#0B1B3B] px-9 py-3.5 rounded-xl font-bold text-base transition-colors shadow-xl cursor-pointer">
                 اطلب استشارة مجانية
               </button>
-              <button className="bg-white/10 text-white border border-white/20 px-12 py-5 rounded-full font-bold text-xl hover:bg-white/20 transition-all">
+              <button className="bg-white/10 text-white border border-white/25 px-9 py-3.5 rounded-xl font-bold text-base hover:bg-white/20 transition-colors cursor-pointer">
                 تواصل معنا واتساب
               </button>
             </div>

@@ -74,10 +74,11 @@ export default function App() {
   // Usability & Accessibility Font Size Scale state
   const [fontSizeScale, setFontSizeScale] = useState(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('font-size-scale-v3');
-      return saved ? parseInt(saved, 10) : 140;
+      const saved = localStorage.getItem('font-size-scale-v4');
+      const parsed = saved ? parseInt(saved, 10) : 100;
+      return Number.isFinite(parsed) ? Math.min(130, Math.max(85, parsed)) : 100;
     }
-    return 140;
+    return 100;
   });
 
   // Desktop Expand/Collapse Right Sidebar State
@@ -105,7 +106,7 @@ export default function App() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       document.documentElement.style.fontSize = `${fontSizeScale}%`;
-      localStorage.setItem('font-size-scale-v3', String(fontSizeScale));
+      localStorage.setItem('font-size-scale-v4', String(fontSizeScale));
     }
   }, [fontSizeScale]);
 

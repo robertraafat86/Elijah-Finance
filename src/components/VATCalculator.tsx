@@ -139,7 +139,7 @@ export default function VATCalculator() {
             <div className="flex gap-4">
               <button 
                 onClick={calculateVAT}
-                className="flex-grow bg-accent text-white py-4 rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2"
+                className="flex-grow bg-[#C69C4D] text-[#0B1B3B] py-3.5 rounded-xl font-bold hover:bg-[#DFB86B] transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Calculator className="w-5 h-5" />
                 {t('vat_calculator.calculate')}

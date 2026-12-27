@@ -34,17 +34,36 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
-    @apply bg-[#F8F9FB] text-[#0B1B3B] antialiased selection:bg-[#C69C4D]/25 selection:text-[#0B1B3B] dark:bg-[#071126] dark:text-slate-100;
+    font-size: clamp(0.875rem, 0.2vw + 0.85rem, 0.96875rem);
+    line-height: 1.7;
+    overflow-x: clip;
+    @apply bg-[#F8F9FB] text-[#1E293B] antialiased selection:bg-[#C69C4D]/25 selection:text-[#0B1B3B] dark:bg-[#071126] dark:text-slate-100;
     direction: rtl;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-extrabold tracking-tight text-[#0B1B3B] dark:text-slate-50;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(1.6875rem, 2.1vw + 1.05rem, 2.5rem);
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 1.1vw + 0.9rem, 1.75rem);
+    line-height: 1.32;
+  }
+
+  h3 {
+    font-size: clamp(1.0625rem, 0.5vw + 0.9rem, 1.25rem);
+    line-height: 1.38;
   }
 
   :focus-visible {

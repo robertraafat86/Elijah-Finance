@@ -182,7 +182,7 @@ export default function CustomsDuties() {
               <div className="space-y-6">
                 {(t('customs_page.calculation.steps', { returnObjects: true }) as any[]).map((item, i) => (
                   <div key={i} className="flex gap-4 items-start">
-                    <span className="bg-accent text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0">{i + 1}</span>
+                    <span className="bg-[#C69C4D] text-[#0B1B3B] w-8 h-8 rounded-full flex items-center justify-center font-black text-sm shrink-0 tabular-nums">{i + 1}</span>
                     <div>
                       <h5 className="font-bold text-primary">{item.title}</h5>
                       <p className="text-sm text-gray-500">{item.desc}</p>
@@ -298,25 +298,25 @@ export default function CustomsDuties() {
               <div className="space-y-6">
                 {results ? (
                   <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
+                    initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="bg-accent text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden"
+                    className="bg-[#0B1B3B] text-white border border-[#C69C4D]/40 p-8 rounded-2xl shadow-2xl relative overflow-hidden"
                   >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-                    <h3 className={cn("text-xl font-bold mb-8 relative z-10", isRtl ? "text-right" : "text-left")}>{t('customs_page.calculator.results_title')}</h3>
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#C69C4D]/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                    <h3 className={cn("text-xl font-bold text-[#DFB86B] mb-8 relative z-10", isRtl ? "text-right" : "text-left")}>{t('customs_page.calculator.results_title')}</h3>
                     
                     <div className={cn("space-y-6 relative z-10", isRtl ? "text-right" : "text-left")}>
-                      <div className={cn("flex justify-between items-center border-b border-white/20 pb-4", isRtl ? "flex-row-reverse" : "")}>
-                        <span className="text-blue-100">{t('customs_page.calculator.res_customs')}</span>
-                        <span className="text-2xl font-bold">{results.customsAmount.toLocaleString(isRtl ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2 })} {isRtl ? 'ج.م' : 'EGP'}</span>
+                      <div className={cn("flex justify-between items-center border-b border-white/15 pb-4", isRtl ? "flex-row-reverse" : "")}>
+                        <span className="text-slate-200">{t('customs_page.calculator.res_customs')}</span>
+                        <span className="text-2xl font-bold tabular-nums">{results.customsAmount.toLocaleString(isRtl ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2 })} {isRtl ? 'ج.م' : 'EGP'}</span>
                       </div>
-                      <div className={cn("flex justify-between items-center border-b border-white/20 pb-4", isRtl ? "flex-row-reverse" : "")}>
-                        <span className="text-blue-100">{t('customs_page.calculator.res_vat')}</span>
-                        <span className="text-2xl font-bold">{results.vatAmount.toLocaleString(isRtl ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2 })} {isRtl ? 'ج.م' : 'EGP'}</span>
+                      <div className={cn("flex justify-between items-center border-b border-white/15 pb-4", isRtl ? "flex-row-reverse" : "")}>
+                        <span className="text-slate-200">{t('customs_page.calculator.res_vat')}</span>
+                        <span className="text-2xl font-bold tabular-nums">{results.vatAmount.toLocaleString(isRtl ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2 })} {isRtl ? 'ج.م' : 'EGP'}</span>
                       </div>
                       <div className={cn("flex justify-between items-center pt-4", isRtl ? "flex-row-reverse" : "")}>
-                        <span className="text-white font-bold">{t('customs_page.calculator.res_total')}</span>
-                        <span className="text-3xl font-black">{results.totalCost.toLocaleString(isRtl ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2 })} {isRtl ? 'ج.م' : 'EGP'}</span>
+                        <span className="text-[#DFB86B] font-bold">{t('customs_page.calculator.res_total')}</span>
+                        <span className="text-3xl font-black text-white tabular-nums">{results.totalCost.toLocaleString(isRtl ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2 })} {isRtl ? 'ج.م' : 'EGP'}</span>
                       </div>
                     </div>
 
@@ -414,18 +414,18 @@ export default function CustomsDuties() {
       <section className="py-24 bg-primary relative overflow-hidden">
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="max-w-3xl mx-auto space-y-10">
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight">
               {t('customs_page.cta.title')}
             </h2>
-            <p className="text-gray-400 text-xl">
+            <p className="text-slate-200 text-base md:text-lg">
               {t('customs_page.cta.desc')}
             </p>
             <Link
               to="/contact"
-              className="inline-flex bg-accent text-white px-12 py-5 rounded-full font-bold text-xl hover:bg-blue-700 transition-all shadow-2xl items-center gap-3"
+              className="inline-flex bg-[#C69C4D] hover:bg-[#DFB86B] text-[#0B1B3B] px-9 py-3.5 rounded-xl font-bold text-base transition-colors shadow-xl items-center gap-3"
             >
               {t('customs_page.cta.button')}
-              {isRtl ? <ArrowLeft className="w-6 h-6" /> : <ArrowRight className="w-6 h-6" />}
+              {isRtl ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
             </Link>
           </div>
         </div>

@@ -88,14 +88,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-5">
           <div className={cn(isRtl ? "text-center md:text-right" : "text-center md:text-left")}>
-            <p className="text-slate-400 text-xs font-medium mb-1">{t('footer.designed_by')}</p>
+            <p className="text-slate-300 text-xs font-medium mb-1">{t('footer.designed_by')}</p>
             <p className="text-white font-bold text-sm">{t('footer.author')}</p>
           </div>
-          <p className="text-slate-400 text-xs font-medium tabular-nums">
-            {t('footer.all_rights_reserved')} © {new Date().getFullYear()}
-          </p>
+          <div className={cn("space-y-1", isRtl ? "text-center md:text-left" : "text-center md:text-right")}>
+            <p className="text-slate-200 text-xs font-semibold tracking-wide" dir="ltr">
+              © ELIJAH Financial, Accounting & Digital Solutions. All Rights Reserved.
+            </p>
+            <p className="text-slate-300/80 text-[11px] font-medium tabular-nums">
+              {t('footer.all_rights_reserved')} • {new Date().getFullYear()}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

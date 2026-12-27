@@ -198,24 +198,24 @@ export default function Navbar({
             {/* Accessibility & Font zoom group */}
             <div className="flex items-center gap-0.5 bg-[#F4F6FA] dark:bg-[#132A54] border border-[#E2E6EE] dark:border-[#243963] rounded-lg p-0.5 shrink-0">
               <button
-                onClick={() => setFontSizeScale(prev => Math.max(115, prev - 5))}
-                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-[#1A366B] text-[#0B1B3B]/70 dark:text-slate-300 hover:text-[#0B1B3B] dark:hover:text-white transition-colors font-bold text-[11px] cursor-pointer whitespace-nowrap"
+                onClick={() => setFontSizeScale(prev => Math.max(85, prev - 5))}
+                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-[#1A366B] text-[#0B1B3B]/75 dark:text-slate-200 hover:text-[#0B1B3B] dark:hover:text-white transition-colors font-bold text-[11px] cursor-pointer whitespace-nowrap"
                 title={isRtl ? "تصغير الخط (A-)" : "Decrease font size (A-)"}
                 aria-label={isRtl ? "تصغير الخط" : "Decrease font size"}
               >
                 A-
               </button>
               <button
-                onClick={() => setFontSizeScale(140)}
+                onClick={() => setFontSizeScale(100)}
                 className="px-2 h-7 flex items-center justify-center rounded-md bg-white dark:bg-[#0B1B3B] text-[#0B1B3B] dark:text-[#DFB86B] font-bold text-[11px] tabular-nums transition-colors cursor-pointer border border-[#E2E6EE] dark:border-[#243963] whitespace-nowrap"
-                title={isRtl ? "إعادة الحجم الافتراضي" : "Reset font size"}
+                title={isRtl ? "إعادة الحجم الافتراضي (100%)" : "Reset font size (100%)"}
                 aria-label={isRtl ? "إعادة حجم الخط الافتراضي" : "Reset font size"}
               >
                 {fontSizeScale}%
               </button>
               <button
-                onClick={() => setFontSizeScale(prev => Math.min(175, prev + 5))}
-                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-[#1A366B] text-[#0B1B3B]/70 dark:text-slate-300 hover:text-[#0B1B3B] dark:hover:text-white transition-colors font-bold text-[11px] cursor-pointer whitespace-nowrap"
+                onClick={() => setFontSizeScale(prev => Math.min(130, prev + 5))}
+                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-[#1A366B] text-[#0B1B3B]/75 dark:text-slate-200 hover:text-[#0B1B3B] dark:hover:text-white transition-colors font-bold text-[11px] cursor-pointer whitespace-nowrap"
                 title={isRtl ? "تكبير الخط (A+)" : "Increase font size (A+)"}
                 aria-label={isRtl ? "تكبير الخط" : "Increase font size"}
               >

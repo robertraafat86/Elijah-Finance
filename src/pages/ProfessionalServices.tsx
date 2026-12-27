@@ -199,7 +199,7 @@ export default function ProfessionalServices() {
           <span className="gold-divider" />
         </div>
         
-        <h1 className="text-3xl md:text-5xl font-black text-[#0B1B3B] dark:text-white leading-tight">
+        <h1 className="text-[1.7rem] sm:text-[2rem] md:text-[2.45rem] font-extrabold text-[#0B1B3B] dark:text-white leading-tight">
           {isRtl ? (
             <>الخدمات المحاسبية <span className="gradient-text">المهنية المتخصصة</span></>
           ) : (

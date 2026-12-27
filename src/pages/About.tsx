@@ -16,7 +16,7 @@ export default function About() {
         <div className="container mx-auto px-6">
           <div className="max-w-3xl space-y-5">
             <div className="gold-divider" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight">
+            <h1 className="text-[1.7rem] sm:text-[2rem] md:text-[2.45rem] font-extrabold leading-tight text-white">
               {t('about.title')}
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
