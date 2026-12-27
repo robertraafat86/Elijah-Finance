@@ -43,9 +43,11 @@ export default function DynamicGallery({ tag, className }: DynamicGalleryProps) 
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 bg-gray-50 rounded-[2rem] border border-dashed border-gray-200">
-        <Loader2 className="w-8 h-8 text-primary animate-spin mb-4" />
-        <p className="text-gray-500 text-sm">{isRtl ? 'جاري تحميل الصور...' : 'Loading illustrations...'}</p>
+      <div className="flex flex-col items-center justify-center p-12 bg-[#F8F9FB] dark:bg-[#071126] rounded-2xl border border-dashed border-[#D7DCE6] dark:border-[#243963]">
+        <Loader2 className="w-7 h-7 text-[#C69C4D] animate-spin mb-3" />
+        <p className="text-slate-600 dark:text-slate-300 text-sm font-medium">
+          {isRtl ? 'جاري تحميل الصور...' : 'Loading illustrations...'}
+        </p>
       </div>
     );
   }
@@ -58,10 +60,10 @@ export default function DynamicGallery({ tag, className }: DynamicGalleryProps) 
     <div className={cn("space-y-8", className)}>
       {tag === 'general' && (
         <div className="flex items-center gap-3 mb-6">
-          <div className="p-2 bg-blue-100 rounded-lg text-blue-600">
+          <div className="p-2.5 bg-[#0B1B3B] dark:bg-[#132A54] rounded-xl text-[#DFB86B] border border-[#C69C4D]/25">
             <ImageIcon className="w-5 h-5" />
           </div>
-          <h3 className="text-xl font-bold text-gray-900">
+          <h3 className="text-xl font-extrabold text-[#0B1B3B] dark:text-white">
             {isRtl ? 'صور تعليمية' : 'Educational Resources'}
           </h3>
         </div>
@@ -74,13 +76,13 @@ export default function DynamicGallery({ tag, className }: DynamicGalleryProps) 
         {images.map((img) => (
           <motion.div
             key={img.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="group relative bg-white p-4 rounded-[2rem] shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 cursor-pointer"
+            className="group relative bg-white dark:bg-[#0D1B36] p-3.5 rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] hover:border-[#C69C4D]/60 transition-all duration-200 cursor-pointer"
             onClick={() => setZoomedImage(getDirectDriveUrl(img.id))}
           >
-            <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden bg-gray-50">
+            <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#F8F9FB] dark:bg-[#071126]">
               <img
                 src={getDirectDriveUrl(img.id)}
                 alt={img.name}
@@ -88,12 +90,12 @@ export default function DynamicGallery({ tag, className }: DynamicGalleryProps) 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+              <div className="absolute inset-0 bg-[#0B1B3B]/0 group-hover:bg-[#0B1B3B]/35 transition-colors flex items-center justify-center">
+                <ZoomIn className="w-7 h-7 text-[#DFB86B] opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
               </div>
             </div>
-            <div className="mt-4 px-2">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider truncate">
+            <div className="mt-3 px-1">
+              <p className="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">
                 {img.name.split('.')[0].replace(/-/g, ' ')}
               </p>
             </div>

@@ -594,20 +594,23 @@ export default function RightSidebar({
   };
 
   const renderSidebarContent = () => (
-    <div className="flex flex-col h-full bg-slate-50/50 dark:bg-slate-950/40 backdrop-blur-xl border-l border-slate-200/50 dark:border-slate-800/60 shadow-glass">
+    <div className={cn(
+      "flex flex-col h-full bg-white/95 dark:bg-[#0B162C]/95 backdrop-blur-xl border-[#E2E6EE] dark:border-[#1E2F52]",
+      isRtl ? "border-l" : "border-r"
+    )}>
       {/* Brand Header */}
       <div className={cn(
-        "p-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40",
+        "p-4 flex items-center gap-3 border-b border-[#E2E6EE] dark:border-[#1E2F52] bg-[#F8F9FB] dark:bg-[#071126]/60",
         isCollapsed ? "justify-center" : "justify-between"
       )}>
         <Link to="/" className="flex items-center gap-2.5 group overflow-hidden">
-          <div className="h-9 w-9 shrink-0 bg-blue-600/10 rounded-xl flex items-center justify-center text-blue-600 shadow-sm transition-transform duration-300 group-hover:scale-110">
-            <img src={LOGO_URL} alt="Logo" className="w-6 h-6 object-contain" referrerPolicy="no-referrer" />
+          <div className="h-9 w-9 shrink-0 bg-[#0B1B3B] border border-[#C69C4D]/40 rounded-lg flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 p-1">
+            <img src={LOGO_URL} alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
           </div>
           {!isCollapsed && (
-            <div className="flex flex-col">
-              <span className="font-extrabold text-slate-900 dark:text-neutral-100 text-[13px] leading-tight select-none">مركز ايليجا المالي</span>
-              <span className="text-[9px] text-slate-400 dark:text-neutral-500 font-bold select-none uppercase tracking-tight">للخدمات المالية والمحاسبية</span>
+            <div className="flex flex-col min-w-0">
+              <span className="font-extrabold text-[#0B1B3B] dark:text-white text-[13px] leading-tight select-none truncate">مركز ايليجا المالي</span>
+              <span className="text-[10px] text-[#9F7A32] dark:text-[#DFB86B] font-bold select-none truncate">للخدمات المالية والمحاسبية</span>
             </div>
           )}
         </Link>
@@ -616,7 +619,8 @@ export default function RightSidebar({
         {!isCollapsed && (
           <button 
             onClick={toggleCollapse}
-            className="hidden lg:flex p-1.5 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 rounded-lg transition-colors border border-slate-200/50 dark:border-slate-700/50 cursor-pointer"
+            aria-label={isRtl ? "طي القائمة الجانبية" : "Collapse sidebar"}
+            className="hidden lg:flex p-1.5 bg-white dark:bg-[#132A54] hover:border-[#C69C4D]/60 text-[#0B1B3B] dark:text-slate-200 rounded-lg transition-colors border border-[#E2E6EE] dark:border-[#1E2F52] cursor-pointer"
           >
             {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
@@ -625,20 +629,30 @@ export default function RightSidebar({
 
       {/* Instant Search Bar inside Sidebar Navigation */}
       {!isCollapsed && (
-        <div className="px-4 pt-4 pb-2 print:hidden select-none">
+        <div className="px-3.5 pt-3.5 pb-2 print:hidden select-none">
           <div className="relative group/search">
-            <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within/search:text-blue-500 transition-colors" />
+            <Search className={cn(
+              "absolute top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within/search:text-[#C69C4D] transition-colors pointer-events-none",
+              isRtl ? "right-3" : "left-3"
+            )} />
             <input 
               type="text"
-              placeholder="البحث في القائمة..."
-              className="w-full pr-10 pl-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 text-xs font-bold rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500/80 transition-all placeholder:text-slate-400"
+              placeholder={isRtl ? "البحث في القائمة..." : "Search menu..."}
+              className={cn(
+                "w-full py-2.5 bg-[#F8F9FB] dark:bg-[#071126] border border-[#E2E6EE] dark:border-[#1E2F52] text-xs font-semibold text-[#0B1B3B] dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69C4D]/25 focus:border-[#C69C4D] transition-all placeholder:text-slate-400",
+                isRtl ? "pr-9 pl-8" : "pl-9 pr-8"
+              )}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             {searchQuery && (
               <button 
                 onClick={() => setSearchQuery('')}
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-md hover:bg-slate-200 text-slate-400"
+                aria-label={isRtl ? "مسح البحث" : "Clear search"}
+                className={cn(
+                  "absolute top-1/2 -translate-y-1/2 p-0.5 bg-slate-200/70 dark:bg-[#132A54] rounded-md hover:bg-slate-300 dark:hover:bg-[#1A366B] text-slate-500 dark:text-slate-300 cursor-pointer",
+                  isRtl ? "left-2.5" : "right-2.5"
+                )}
               >
                 <X className="w-3 h-3" />
               </button>
@@ -648,26 +662,27 @@ export default function RightSidebar({
       )}
 
       {/* Navigation Groups List */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-3 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 custom-scrollbar">
         {filteredNavStructure.map((group) => {
           const isGroupOpen = openGroups[group.id];
           
           if (isCollapsed) {
-            // Render only Group Icons with simple Tooltips or Hover effect when collapsed
             return (
               <div key={group.id} className="flex flex-col items-center gap-2 select-none">
                 <div 
                   className={cn(
-                    "w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all",
-                    isGroupOpen ? "bg-blue-600 text-white shadow-md shadow-blue-500/20" : "bg-white dark:bg-slate-900 text-slate-500 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    "w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all border",
+                    isGroupOpen 
+                      ? "bg-[#0B1B3B] text-[#DFB86B] border-[#C69C4D]/50 shadow-sm" 
+                      : "bg-[#F8F9FB] dark:bg-[#0D1B36] text-slate-500 dark:text-slate-400 border-[#E2E6EE] dark:border-[#1E2F52] hover:border-[#C69C4D]/50 hover:text-[#0B1B3B] dark:hover:text-[#DFB86B]"
                   )}
                   onClick={() => toggleGroup(group.id)}
-                  title={group.titleNative}
+                  title={group.titleKey ? t(group.titleKey) : group.titleNative}
                 >
                   {group.icon}
                 </div>
                 {isGroupOpen && (
-                  <div className="bg-white dark:bg-slate-900 rounded-xl p-1 border border-slate-200/50 dark:border-slate-800 shadow-md flex flex-col gap-1 w-12 items-center">
+                  <div className="bg-[#F8F9FB] dark:bg-[#071126] rounded-xl p-1 border border-[#E2E6EE] dark:border-[#1E2F52] flex flex-col gap-1 w-12 items-center">
                     {group.items.map(item => {
                       const active = isItemActive(item.path);
                       return (
@@ -677,8 +692,8 @@ export default function RightSidebar({
                           className={cn(
                             "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
                             active 
-                              ? "bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400" 
-                              : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                              ? "bg-[#0B1B3B] text-[#DFB86B]" 
+                              : "text-slate-500 dark:text-slate-400 hover:text-[#0B1B3B] dark:hover:text-white hover:bg-white dark:hover:bg-[#132A54]"
                           )}
                           title={item.titleKey ? t(item.titleKey) : item.titleNative}
                           onClick={(e) => handleItemClick(item, e)}
@@ -694,25 +709,30 @@ export default function RightSidebar({
           }
 
           return (
-            <div key={group.id} className="bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-100 dark:border-slate-800/60 shadow-[0_2px_12px_rgba(0,0,0,0.01)] overflow-hidden transition-all duration-300">
+            <div key={group.id} className="bg-[#F8F9FB] dark:bg-[#0D1B36]/80 rounded-xl border border-[#E2E6EE] dark:border-[#1E2F52] overflow-hidden transition-colors duration-200">
               {/* Accordion Group Trigger Button */}
               <button
                 onClick={() => toggleGroup(group.id)}
                 className={cn(
-                  "w-full flex items-center justify-between p-4 font-bold transition-all text-right cursor-pointer select-none",
-                  isGroupOpen ? "bg-slate-50/60 dark:bg-slate-800/30 text-blue-600 dark:text-blue-400" : "text-slate-700 dark:text-neutral-300 hover:bg-slate-50/40 dark:hover:bg-slate-800/10"
+                  "w-full flex items-center justify-between px-3.5 py-3 font-bold transition-colors cursor-pointer select-none",
+                  isRtl ? "text-right" : "text-left",
+                  isGroupOpen 
+                    ? "bg-[#0B1B3B]/[0.04] dark:bg-[#132A54]/70 text-[#0B1B3B] dark:text-[#DFB86B]" 
+                    : "text-[#0B1B3B] dark:text-slate-200 hover:bg-[#0B1B3B]/[0.03] dark:hover:bg-[#132A54]/40"
                 )}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <div className={cn(
-                    "w-9 h-9 rounded-xl flex items-center justify-center transition-all shadow-sm shrink-0",
-                    isGroupOpen ? "bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-400"
+                    "w-8 h-8 rounded-lg flex items-center justify-center transition-colors shrink-0 border",
+                    isGroupOpen 
+                      ? "bg-[#0B1B3B] text-[#DFB86B] border-[#C69C4D]/40" 
+                      : "bg-white dark:bg-[#071126] text-[#9F7A32] dark:text-[#C69C4D] border-[#E2E6EE] dark:border-[#1E2F52]"
                   )}>
                     {group.icon}
                   </div>
-                  <span className="text-[26px] font-black tracking-tight">{group.titleKey ? t(group.titleKey) : group.titleNative}</span>
+                  <span className="text-sm font-bold leading-snug truncate">{group.titleKey ? t(group.titleKey) : group.titleNative}</span>
                 </div>
-                <ChevronDown className={cn('w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0', isGroupOpen && 'rotate-180')} />
+                <ChevronDown className={cn('w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0', isGroupOpen && 'rotate-180 text-[#9F7A32] dark:text-[#DFB86B]')} />
               </button>
 
               {/* Accordion List Items */}
@@ -722,8 +742,8 @@ export default function RightSidebar({
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                    className="overflow-hidden bg-slate-50/20 dark:bg-transparent border-t border-slate-100/40 dark:border-slate-800/40 px-2.5 py-2 space-y-1"
+                    transition={{ duration: 0.18 }}
+                    className="overflow-hidden bg-white dark:bg-[#071126]/50 border-t border-[#E2E6EE] dark:border-[#1E2F52] p-1.5 space-y-0.5"
                   >
                     {group.items.map((item) => {
                        const active = isItemActive(item.path);
@@ -733,26 +753,21 @@ export default function RightSidebar({
                            to={item.path}
                            onClick={(e) => handleItemClick(item, e)}
                            className={cn(
-                             'flex items-center gap-3.5 px-3 py-2.5 text-[26px] font-bold rounded-xl transition-all relative group/navlink select-none border border-transparent',
+                             'flex items-center gap-2.5 px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-colors relative group/navlink select-none border',
                              active 
-                               ? 'text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/40 border-blue-100/40 dark:border-blue-900/30 font-black shadow-sm' 
-                               : 'text-slate-600 dark:text-neutral-300 hover:bg-slate-100/50 dark:hover:bg-slate-800/30 hover:text-blue-600 dark:hover:text-blue-400'
+                               ? 'text-[#0B1B3B] dark:text-[#DFB86B] bg-[#C69C4D]/[0.12] dark:bg-[#C69C4D]/[0.15] border-[#C69C4D]/35 font-bold' 
+                               : 'text-slate-600 dark:text-slate-300 border-transparent hover:bg-[#F8F9FB] dark:hover:bg-[#132A54]/60 hover:text-[#0B1B3B] dark:hover:text-white'
                            )}
                          >
                           <div className={cn(
-                            "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.02)] transition-colors",
+                            "w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors",
                             active 
-                              ? "bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400" 
-                              : "bg-white dark:bg-slate-900 text-slate-400 group-hover/navlink:text-blue-500"
+                              ? "bg-[#0B1B3B] text-[#DFB86B]" 
+                              : "bg-[#F8F9FB] dark:bg-[#0D1B36] text-slate-400 dark:text-slate-400 group-hover/navlink:text-[#9F7A32] dark:group-hover/navlink:text-[#DFB86B]"
                           )}>
                             {item.icon}
                           </div>
-                          <span className="truncate leading-tight">{item.titleKey ? t(item.titleKey) : item.titleNative}</span>
-                          
-                          {/* Indicator pulse for active link */}
-                          {active && (
-                            <span className="absolute left-3 w-1.5 h-1.5 bg-blue-600 rounded-full animate-pulse" />
-                          )}
+                          <span className="truncate leading-snug">{item.titleKey ? t(item.titleKey) : item.titleNative}</span>
                         </Link>
                       );
                     })}
@@ -773,17 +788,17 @@ export default function RightSidebar({
 
       {/* Footer controls inside Sidebar */}
       {!isCollapsed ? (
-        <div className="p-4 border-t border-slate-100 dark:border-slate-800 select-none bg-white/50 dark:bg-slate-950/20">
+        <div className="p-3.5 border-t border-[#E2E6EE] dark:border-[#1E2F52] select-none bg-[#F8F9FB] dark:bg-[#071126]/60">
           {/* Quick Access Utility Actions */}
-          <div className="grid grid-cols-2 gap-2 mb-3">
+          <div className="grid grid-cols-2 gap-2 mb-2.5">
             <button 
               onClick={toggleDarkMode} 
-              className="flex items-center justify-center gap-2 p-2 px-3 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all shadow-sm group font-bold text-[11px] text-slate-600 dark:text-neutral-300 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 py-2 px-2.5 bg-white dark:bg-[#0D1B36] border border-[#E2E6EE] dark:border-[#1E2F52] hover:border-[#C69C4D]/60 rounded-lg transition-colors font-bold text-[11px] text-[#0B1B3B] dark:text-slate-200 cursor-pointer"
             >
-              {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-500" /> : <Moon className="w-3.5 h-3.5 text-slate-400 dark:text-neutral-400" />}
+              {isDarkMode ? <Sun className="w-3.5 h-3.5 text-[#DFB86B]" /> : <Moon className="w-3.5 h-3.5 text-[#0B1B3B]" />}
               <span>{isDarkMode ? 'الوضع المضيء' : 'الوضع الليلي'}</span>
             </button>
-            <div className="relative flex justify-center bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 rounded-xl max-h-[34px] overflow-hidden">
+            <div className="relative flex justify-center items-center bg-white dark:bg-[#0D1B36] border border-[#E2E6EE] dark:border-[#1E2F52] rounded-lg min-h-[34px] overflow-hidden">
               <LanguageSwitcher />
             </div>
           </div>
@@ -791,40 +806,38 @@ export default function RightSidebar({
           <div className="grid grid-cols-12 gap-2">
             <button
               onClick={() => setIsCalcOpen(!isCalcOpen)}
-              className={cn(
-                "col-span-4 flex flex-col items-center justify-center gap-1 p-2 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-xl transition-all hover:shadow-lg hover:shadow-blue-500/10 active:scale-95 cursor-pointer shadow-sm relative overflow-hidden group border border-transparent"
-              )}
+              className="col-span-4 flex flex-col items-center justify-center gap-0.5 py-2 px-1 bg-[#C69C4D] hover:bg-[#B2893F] text-[#0B1B3B] rounded-lg transition-colors active:scale-[0.98] cursor-pointer shadow-sm"
               title="الحاسبة المالية"
             >
-              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity animate-pulse" />
               <Calculator className="w-4 h-4" />
-              <span className="text-[9px] font-black">الحاسبة</span>
+              <span className="text-[10px] font-black">الحاسبة</span>
             </button>
             
-            <div className="col-span-8 bg-slate-900 duration-300 p-2 text-center shadow-md rounded-xl flex flex-col justify-center select-none">
-              <p className="text-[9px] text-slate-400 font-bold mb-0.5">المحاسب المسؤول</p>
-              <p className="text-[11px] font-black text-white">روبير رأفت</p>
+            <div className="col-span-8 bg-[#0B1B3B] border border-[#C69C4D]/25 px-3 py-2 text-center rounded-lg flex flex-col justify-center select-none">
+              <p className="text-[9px] text-[#DFB86B] font-bold mb-0.5">المحاسب المسؤول</p>
+              <p className="text-[11px] font-black text-white leading-none">روبير رأفت</p>
             </div>
           </div>
         </div>
       ) : (
-        <div className="p-3 border-t border-slate-100 dark:border-slate-800 text-center flex flex-col gap-3 select-none">
+        <div className="p-3 border-t border-[#E2E6EE] dark:border-[#1E2F52] text-center flex flex-col gap-2.5 select-none bg-[#F8F9FB] dark:bg-[#071126]/60">
           <button 
             onClick={() => setIsCalcOpen(!isCalcOpen)}
             className={cn(
-              "p-2 rounded-xl cursor-pointer inline-flex items-center justify-center transition-all border shadow-sm",
+              "p-2 rounded-lg cursor-pointer inline-flex items-center justify-center transition-colors border",
               isCalcOpen 
-                ? "bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/20" 
-                : "bg-white dark:bg-slate-900 border-slate-200/50 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800"
+                ? "bg-[#C69C4D] border-[#C69C4D] text-[#0B1B3B]" 
+                : "bg-white dark:bg-[#0D1B36] border-[#E2E6EE] dark:border-[#1E2F52] text-[#9F7A32] dark:text-[#DFB86B] hover:border-[#C69C4D]"
             )}
             title="الحاسبة المالية"
           >
-            <Calculator className="w-4 h-4 animate-pulse" />
+            <Calculator className="w-4 h-4" />
           </button>
           
           <button 
             onClick={toggleCollapse}
-            className="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 rounded-xl cursor-pointer inline-flex items-center justify-center border border-transparent"
+            aria-label={isRtl ? "توسيع القائمة الجانبية" : "Expand sidebar"}
+            className="p-2 bg-white dark:bg-[#0D1B36] hover:border-[#C69C4D] text-[#0B1B3B] dark:text-slate-200 rounded-lg cursor-pointer inline-flex items-center justify-center border border-[#E2E6EE] dark:border-[#1E2F52] transition-colors"
           >
             {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
           </button>
@@ -838,7 +851,7 @@ export default function RightSidebar({
       {/* 1. Desktop Persistent Right Sidebar */}
       <aside 
         className={cn(
-          "hidden lg:block fixed top-0 bottom-0 z-40 transition-all duration-300 border-l border-slate-200 dark:border-slate-800 shadow-glass",
+          "hidden lg:block fixed top-0 bottom-0 z-40 transition-all duration-300 shadow-[0_10px_40px_-20px_rgba(11,27,59,0.2)]",
           isRtl ? "right-0" : "left-0",
           isCollapsed ? "w-20" : "w-80"
         )}
@@ -870,14 +883,17 @@ export default function RightSidebar({
               )}
             >
               {/* Header inside drawer */}
-              <div className="p-4 border-b border-slate-150 bg-white dark:bg-slate-900 flex justify-between items-center select-none">
-                <div className="flex items-center gap-2">
-                  <img src={LOGO_URL} alt="Logo" className="w-6 h-6 rounded-lg" />
-                  <span className="font-extrabold text-xs text-slate-900 dark:text-neutral-100">بوابة ايليجا للمحاسبة</span>
+              <div className="p-4 border-b border-[#C69C4D]/25 bg-[#0B1B3B] flex justify-between items-center select-none">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-7 w-7 rounded-md bg-white/10 p-0.5 flex items-center justify-center border border-[#C69C4D]/30">
+                    <img src={LOGO_URL} alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
+                  </div>
+                  <span className="font-extrabold text-xs text-white">بوابة ايليجا للمحاسبة</span>
                 </div>
                 <button 
                   onClick={() => setIsOpenMobile(false)}
-                  className="p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-rose-50 hover:text-rose-600 rounded-lg cursor-pointer"
+                  aria-label={isRtl ? "إغلاق القائمة" : "Close menu"}
+                  className="p-1.5 bg-white/10 text-slate-200 hover:bg-white/20 rounded-lg cursor-pointer transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -917,14 +933,14 @@ export default function RightSidebar({
               {/* AI CHAT ASSISTANT WORKSPACE */}
               {activeDrawer === 'ai' && (
                 <div className="flex flex-col h-full">
-                  <div className="p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900 flex items-center justify-between select-none">
+                  <div className="p-5 border-b border-[#C69C4D]/25 bg-[#0B1B3B] flex items-center justify-between select-none">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-purple-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-purple-500/20 animate-pulse">
+                      <div className="w-10 h-10 bg-[#C69C4D] rounded-xl flex items-center justify-center text-[#0B1B3B] shadow-md">
                         <Sparkles className="w-5 h-5" />
                       </div>
-                      <div className="flex flex-col text-right">
-                        <span className="font-extrabold text-sm text-slate-900 dark:text-neutral-100">المساعد المحاسبي الذكي</span>
-                        <span className="text-[10px] text-amber-600 font-bold">بوابة التحليل بالذكاء الاصطناعي</span>
+                      <div className={cn("flex flex-col", isRtl ? "text-right" : "text-left")}>
+                        <span className="font-extrabold text-sm text-white">المساعد المحاسبي الذكي</span>
+                        <span className="text-[10px] text-[#DFB86B] font-bold">بوابة التحليل المالي</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -952,8 +968,8 @@ export default function RightSidebar({
                         className={cn(
                           "flex flex-col max-w-[85%] rounded-2xl p-4 shadow-sm",
                           msg.sender === 'ai' 
-                            ? "bg-white dark:bg-slate-800 self-start border border-slate-100 dark:border-slate-700/60 text-right text-slate-800 dark:text-neutral-200" 
-                            : "bg-blue-600 text-white self-end text-right"
+                            ? "bg-white dark:bg-[#0D1B36] self-start border border-[#E2E6EE] dark:border-[#1E2F52] text-right text-[#0B1B3B] dark:text-slate-100" 
+                            : "bg-[#0B1B3B] text-white self-end text-right border border-[#C69C4D]/25"
                         )}
                       >
                         <p className="text-xs font-medium leading-relaxed whitespace-pre-line">{msg.text}</p>
@@ -1040,13 +1056,13 @@ export default function RightSidebar({
                   {/* Profile Layout scrolls */}
                   <div className="flex-1 overflow-y-auto p-6 space-y-6 text-right">
                     {/* User Profile Emblem */}
-                    <div className="bg-white dark:bg-slate-800 p-6 rounded-[2rem] border border-slate-150 dark:border-slate-700/60 shadow-sm text-center flex flex-col items-center select-none">
-                      <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-blue-500/20 mb-4 font-sans select-none border-4 border-white dark:border-slate-700">
+                    <div className="bg-white dark:bg-[#0D1B36] p-6 rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] text-center flex flex-col items-center select-none">
+                      <div className="w-20 h-20 bg-[#0B1B3B] rounded-full flex items-center justify-center text-[#DFB86B] text-3xl font-black mb-4 font-sans select-none border-2 border-[#C69C4D]">
                         ر
                       </div>
-                      <h4 className="text-lg font-black text-slate-900 dark:text-neutral-100">روبير رأفت</h4>
-                      <p className="text-xs text-blue-600 dark:text-blue-400 font-bold mt-1">مدير حسابات واستشاري مالي محترف</p>
-                      <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-150 dark:border-emerald-900/50 rounded-full text-[10px] font-bold">
+                      <h4 className="text-lg font-black text-[#0B1B3B] dark:text-white">روبير رأفت</h4>
+                      <p className="text-xs text-[#9F7A32] dark:text-[#DFB86B] font-bold mt-1">مدير حسابات واستشاري مالي محترف</p>
+                      <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-[#0B1B3B]/[0.05] dark:bg-[#132A54] text-[#0B1B3B] dark:text-[#DFB86B] border border-[#C69C4D]/30 rounded-full text-[10px] font-bold">
                         رئيس قسم الحسابات مالي أول
                       </div>
                     </div>
@@ -1271,18 +1287,19 @@ export default function RightSidebar({
             style={{ direction: isRtl ? 'rtl' : 'ltr' }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E6EE] dark:border-[#1E2F52]">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center text-blue-600 dark:text-blue-400">
+                <div className="w-7 h-7 bg-[#0B1B3B] border border-[#C69C4D]/40 rounded-lg flex items-center justify-center text-[#DFB86B]">
                   <Calculator className="w-4 h-4" />
                 </div>
-                <div className="flex flex-col text-right">
-                  <span className="text-[11px] font-black text-slate-800 dark:text-neutral-100">الحاسبة المالية</span>
-                  <span className="text-[8px] text-emerald-600 font-bold dark:text-emerald-400">شاملة ضريبة القيمة المضافة ١٤٪</span>
+                <div className={cn("flex flex-col", isRtl ? "text-right" : "text-left")}>
+                  <span className="text-[11px] font-black text-[#0B1B3B] dark:text-white">الحاسبة المالية</span>
+                  <span className="text-[9px] text-[#9F7A32] font-bold dark:text-[#DFB86B]">شاملة ضريبة القيمة المضافة ١٤٪</span>
                 </div>
               </div>
               <button 
                 onClick={() => setIsCalcOpen(false)}
+                aria-label={isRtl ? "إغلاق الحاسبة" : "Close calculator"}
                 className="p-1 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-md transition-all cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -1434,7 +1451,7 @@ export default function RightSidebar({
               </button>
               <button 
                 onClick={() => handleCalcKey('=')} 
-                className="py-2.5 text-base font-black rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/10 active:scale-95 transition-all cursor-pointer"
+                className="py-2.5 text-base font-black rounded-xl bg-[#0B1B3B] hover:bg-[#132A54] text-[#DFB86B] border border-[#C69C4D]/40 shadow-sm active:scale-95 transition-all cursor-pointer"
               >
                 =
               </button>

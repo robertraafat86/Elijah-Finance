@@ -130,61 +130,94 @@ export default function Navbar({
       {/* 1. Desktop Sleek Content Header Bar */}
       <header
         className={cn(
-          "hidden lg:flex fixed top-0 left-0 right-0 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/60 z-35 transition-all duration-300 select-none",
+          "hidden lg:flex fixed top-0 left-0 right-0 h-16 bg-white/92 dark:bg-[#0B1B3B]/92 backdrop-blur-md border-b border-[#E2E6EE] dark:border-[#1E2F52] z-35 transition-all duration-300 select-none",
           isRtl 
             ? (isCollapsed ? "mr-20" : "mr-80") 
             : (isCollapsed ? "ml-20" : "ml-80")
         )}
       >
-        <div className="w-full h-full px-8 flex items-center justify-between">
-          {/* Welcome Info & Current Page State Banner */}
-          <div className="flex items-center gap-4">
-            <div className="flex flex-col text-right">
-              <h2 className="text-slate-900 dark:text-neutral-100 font-extrabold text-sm tracking-tight leading-none mb-1">
+        <div className="w-full h-full px-6 xl:px-8 flex items-center justify-between gap-4">
+          {/* Current Page Title & Date */}
+          <div className={cn("flex items-center gap-3 min-w-0 shrink-0", isRtl ? "text-right" : "text-left")}>
+            <div className="flex flex-col min-w-0">
+              <h2 className="text-[#0B1B3B] dark:text-slate-50 font-extrabold text-sm tracking-tight leading-tight truncate">
                 {getPageTitle()}
               </h2>
-              <p className="text-[10px] text-slate-400 font-bold flex items-center gap-1.5 leading-none">
-                <Calendar className="w-3 h-3 text-slate-400" />
+              <p className={cn(
+                "text-[11px] text-slate-500 dark:text-slate-400 font-medium items-center gap-1.5 leading-tight whitespace-nowrap",
+                location.pathname === '/' ? "hidden 2xl:flex" : "flex"
+              )}>
+                <Calendar className="w-3 h-3 text-[#C69C4D] shrink-0" />
                 <span>{currentDateString}</span>
               </p>
             </div>
           </div>
 
-          {/* Quick Header Accessories */}
-          <div className="flex items-center gap-4">
-            {/* Real-time Indicator Tag */}
-            <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30 rounded-full text-[10px] font-black leading-none">
-              <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-              <span>روبير رأفت الحساب نشط</span>
-            </div>
+          {/* Landing Page Quick Section Links (shown only on '/') */}
+          {location.pathname === '/' && (
+            <nav
+              aria-label={isRtl ? "أقسام الصفحة الرئيسية" : "Home sections"}
+              className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs font-bold text-[#0B1B3B]/80 dark:text-slate-200 shrink-0"
+            >
+              {[
+                { href: '#services', label: isRtl ? 'الخدمات' : 'Services' },
+                { href: '#why-elijah', label: isRtl ? 'لماذا إيليجا' : 'Why Elijah' },
+                { href: '#solutions', label: isRtl ? 'الحلول' : 'Solutions' },
+                { href: '#showcase', label: isRtl ? 'الاستعراض' : 'Showcase' },
+                { href: '#journey', label: isRtl ? 'رحلة العمل' : 'Process' },
+                { href: '#contact', label: isRtl ? 'تواصل معنا' : 'Contact' },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-[#9F7A32] dark:hover:text-[#DFB86B] transition-colors whitespace-nowrap shrink-0 relative py-1 after:content-[''] after:absolute after:bottom-0 after:inset-x-0 after:h-[2px] after:bg-[#C69C4D] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          )}
 
-            <div className="h-5 w-[1px] bg-slate-200 dark:bg-slate-800 mx-1" />
+          {/* Right/Left Header Utilities */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Active Accountant Label (hidden on '/' to keep top bar clean) */}
+            {location.pathname !== '/' && (
+              <>
+                <div className="hidden xl:flex items-center px-3 py-1.5 text-[11px] font-bold text-[#0B1B3B]/75 dark:text-[#DFB86B]/90 whitespace-nowrap shrink-0">
+                  <span>روبير رأفت الحساب نشط</span>
+                </div>
+                <div className="hidden xl:block h-5 w-px bg-[#E2E6EE] dark:bg-[#243963]" />
+              </>
+            )}
 
-            {/* Language Selection inside Header bar as backup */}
-            <div className="relative max-h-[32px] overflow-hidden">
+            {/* Language Switcher */}
+            <div className="shrink-0">
               <LanguageSwitcher />
             </div>
 
             {/* Accessibility & Font zoom group */}
-            <div className="flex items-center gap-1 bg-slate-50 dark:bg-slate-850 border border-slate-150 dark:border-slate-700/50 rounded-xl p-1 shadow-sm select-none">
+            <div className="flex items-center gap-0.5 bg-[#F4F6FA] dark:bg-[#132A54] border border-[#E2E6EE] dark:border-[#243963] rounded-lg p-0.5 shrink-0">
               <button
                 onClick={() => setFontSizeScale(prev => Math.max(115, prev - 5))}
-                className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-500 hover:text-slate-800 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all font-black text-[11px] cursor-pointer"
+                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-[#1A366B] text-[#0B1B3B]/70 dark:text-slate-300 hover:text-[#0B1B3B] dark:hover:text-white transition-colors font-bold text-[11px] cursor-pointer whitespace-nowrap"
                 title={isRtl ? "تصغير الخط (A-)" : "Decrease font size (A-)"}
+                aria-label={isRtl ? "تصغير الخط" : "Decrease font size"}
               >
                 A-
               </button>
               <button
                 onClick={() => setFontSizeScale(140)}
-                className="px-2 h-7 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-700 dark:text-neutral-200 font-extrabold text-[11px] transition-all cursor-pointer bg-white dark:bg-slate-900 shadow-xs border border-slate-100 dark:border-slate-800/40"
+                className="px-2 h-7 flex items-center justify-center rounded-md bg-white dark:bg-[#0B1B3B] text-[#0B1B3B] dark:text-[#DFB86B] font-bold text-[11px] tabular-nums transition-colors cursor-pointer border border-[#E2E6EE] dark:border-[#243963] whitespace-nowrap"
                 title={isRtl ? "إعادة الحجم الافتراضي" : "Reset font size"}
+                aria-label={isRtl ? "إعادة حجم الخط الافتراضي" : "Reset font size"}
               >
                 {fontSizeScale}%
               </button>
               <button
                 onClick={() => setFontSizeScale(prev => Math.min(175, prev + 5))}
-                className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-500 hover:text-slate-800 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all font-black text-[11px] cursor-pointer"
+                className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-[#1A366B] text-[#0B1B3B]/70 dark:text-slate-300 hover:text-[#0B1B3B] dark:hover:text-white transition-colors font-bold text-[11px] cursor-pointer whitespace-nowrap"
                 title={isRtl ? "تكبير الخط (A+)" : "Increase font size (A+)"}
+                aria-label={isRtl ? "تكبير الخط" : "Increase font size"}
               >
                 A+
               </button>
@@ -193,75 +226,76 @@ export default function Navbar({
             {/* AI Advisor Quick Shortcut */}
             <Link
               to="/ai-assistant"
-              className="px-3.5 h-9 flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-750 text-white font-extrabold text-[11px] transition-all cursor-pointer shadow-md shadow-blue-500/10 hover:shadow-blue-500/20 active:scale-95 duration-100"
+              className="px-3 h-8.5 flex items-center gap-1.5 rounded-lg bg-[#0B1B3B] hover:bg-[#132A54] dark:bg-[#C69C4D] dark:hover:bg-[#DFB86B] text-white dark:text-[#0B1B3B] font-bold text-xs transition-colors cursor-pointer border border-[#C69C4D]/40 dark:border-transparent whitespace-nowrap shrink-0"
               title={isRtl ? "المستشار المالي الذكي (CPA)" : "Elijah AI CPA Advisor"}
               aria-label={isRtl ? "المستشار المالي الذكي (CPA)" : "Elijah AI CPA Advisor"}
             >
-              <Sparkles className="w-4 h-4 animate-pulse" />
-              <span>{isRtl ? 'المستشار الذكي' : 'AI Advisor'}</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#DFB86B] dark:text-[#0B1B3B] shrink-0" />
+              <span className="hidden xl:inline">{isRtl ? 'المستشار الذكي' : 'AI Advisor'}</span>
             </Link>
 
             {/* Dark Mode Switcher */}
             <button
               onClick={toggleDarkMode}
-              className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-800 dark:text-neutral-400 dark:hover:text-neutral-100 border border-slate-150 dark:border-slate-700/50 transition-all cursor-pointer shadow-sm"
+              className="w-8.5 h-8.5 flex items-center justify-center rounded-lg bg-[#F4F6FA] hover:bg-[#C69C4D]/15 dark:bg-[#132A54] dark:hover:bg-[#1A366B] text-[#0B1B3B] dark:text-[#DFB86B] border border-[#E2E6EE] dark:border-[#243963] transition-colors cursor-pointer shrink-0"
               title={isRtl ? "تغيير مظهر المنظومة" : "Toggle theme mode"}
               aria-label={isRtl ? "تغيير مظهر المنظومة" : "Toggle theme mode"}
             >
-              {isDarkMode ? <Sun className="w-4 h-4 text-amber-500 animate-spin-slow" /> : <Moon className="w-4 h-4" />}
+              {isDarkMode ? <Sun className="w-4 h-4 text-[#DFB86B]" /> : <Moon className="w-4 h-4 text-[#0B1B3B]" />}
             </button>
 
-            {/* Custom User Info block acts as button to open Profile card */}
-            <div 
-              className="flex items-center gap-2.5 pl-1.5 pr-1.5 py-1 bg-slate-50 dark:bg-slate-800 border border-slate-150 dark:border-slate-700/60 rounded-xl cursor-default transition-all group"
-            >
-              <div className="flex flex-col text-left">
-                <span className="text-[10px] font-black text-slate-900 dark:text-neutral-100 leading-tight">روبير رأفت</span>
-                <span className="text-[8px] text-blue-600 dark:text-blue-400 font-extrabold tracking-widest uppercase">محاسب أول</span>
+            {/* User Info Profile Badge (hidden on '/' for uncluttered landing navigation) */}
+            {location.pathname !== '/' && (
+              <div 
+                className="flex items-center gap-2 px-2 py-1 bg-[#F4F6FA] dark:bg-[#132A54] border border-[#E2E6EE] dark:border-[#243963] rounded-lg cursor-default shrink-0"
+              >
+                <div className={cn("flex flex-col leading-tight", isRtl ? "text-right" : "text-left")}>
+                  <span className="text-[11px] font-extrabold text-[#0B1B3B] dark:text-slate-100 whitespace-nowrap">روبير رأفت</span>
+                  <span className="text-[9px] text-[#9F7A32] dark:text-[#DFB86B] font-bold whitespace-nowrap">محاسب أول</span>
+                </div>
+                <div className="w-7 h-7 bg-[#0B1B3B] dark:bg-[#C69C4D] rounded-md text-[#DFB86B] dark:text-[#0B1B3B] font-black text-xs flex items-center justify-center shrink-0">
+                  ر
+                </div>
               </div>
-              <div className="w-7 h-7 bg-blue-600 rounded-lg text-white font-black text-xs flex items-center justify-center shadow-sm select-none">
-                ر
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </header>
 
       {/* 2. Mobile Compact Logo & Menu Bar */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800 z-45 px-5 flex items-center justify-between shadow-sm select-none">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={LOGO_URL} alt="Logo" className="w-7 h-7 rounded-lg" />
-          <div className="flex flex-col">
-            <span className="font-extrabold text-xs text-slate-900 dark:text-neutral-100 leading-tight">مركز ايليجا المالي</span>
-            <span className="text-[8px] text-slate-400 font-bold uppercase leading-none">للخدمات المالية والمحاسبية</span>
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#0B1B3B]/95 backdrop-blur-md border-b border-[#E2E6EE] dark:border-[#1E2F52] z-45 px-4 flex items-center justify-between shadow-sm select-none">
+        <Link to="/" className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-lg bg-[#0B1B3B] dark:bg-white/10 p-1 flex items-center justify-center shrink-0 border border-[#C69C4D]/30">
+            <img src={LOGO_URL} alt="Logo" className="w-full h-full object-contain" referrerPolicy="no-referrer" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="font-extrabold text-xs text-[#0B1B3B] dark:text-white leading-tight truncate">مركز ايليجا المالي</span>
+            <span className="text-[9px] text-[#9F7A32] dark:text-[#DFB86B] font-bold leading-tight truncate">للخدمات المالية والمحاسبية</span>
           </div>
         </Link>
 
         {/* Action Widgets on Mobile header */}
-        <div className="flex items-center gap-2">
-          {/* AI Advisor Quick link on Mobile */}
+        <div className="flex items-center gap-2 shrink-0">
           <Link
             to="/ai-assistant"
-            className="w-8 h-8 flex items-center justify-center rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center rounded-lg bg-[#C69C4D]/15 text-[#9F7A32] dark:text-[#DFB86B] border border-[#C69C4D]/30 cursor-pointer"
             title={isRtl ? "المستشار المالي الذكي" : "AI Advisor"}
             aria-label={isRtl ? "المستشار المالي الذكي" : "AI Advisor"}
           >
-            <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+            <Sparkles className="w-4 h-4" />
           </Link>
 
-          {/* Quick dark toggle */}
           <button
             onClick={toggleDarkMode}
-            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-neutral-400 cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center rounded-lg bg-[#F4F6FA] dark:bg-[#132A54] text-[#0B1B3B] dark:text-[#DFB86B] border border-[#E2E6EE] dark:border-[#243963] cursor-pointer"
             aria-label={isRtl ? "تغيير مظهر المنظومة" : "Toggle theme mode"}
           >
-            {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-500" /> : <Moon className="w-3.5 h-3.5" />}
+            {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Hamburger menu trigger */}
           <button
             onClick={() => setIsOpenMobile(true)}
-            className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/10 cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#0B1B3B] hover:bg-[#132A54] dark:bg-[#C69C4D] text-[#DFB86B] dark:text-[#0B1B3B] transition-colors cursor-pointer"
             aria-label={isRtl ? "افتح القائمة الرئيسية" : "Open main menu"}
           >
             <Menu className="w-5 h-5" />

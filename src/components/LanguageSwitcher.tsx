@@ -15,15 +15,15 @@ export default function LanguageSwitcher() {
     <button
       onClick={toggleLanguage}
       className={cn(
-        "flex items-center gap-2 px-3 py-2 rounded-xl text-[13px] font-bold transition-all",
-        "bg-slate-50 border border-slate-100 text-slate-700 hover:text-blue-600 hover:bg-blue-50 hover:border-blue-100 shadow-sm active:scale-95",
+        "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+        "bg-[#F4F6FA] dark:bg-[#132A54] border border-[#E2E6EE] dark:border-[#243963] text-[#0B1B3B] dark:text-[#DFB86B] hover:border-[#C69C4D] hover:bg-[#C69C4D]/10 active:scale-95",
         i18n.language === 'en' ? "flex-row-reverse" : "flex-row"
       )}
       title={i18n.language === 'ar' ? 'English' : 'العربية'}
       aria-label={i18n.language === 'ar' ? 'English' : 'العربية'}
     >
-      <Globe className="w-4 h-4 text-blue-500" />
-      <span className="uppercase tracking-tight">
+      <Globe className="w-3.5 h-3.5 text-[#9F7A32] dark:text-[#DFB86B]" />
+      <span className="tracking-tight">
         {i18n.language === 'ar' ? 'EN' : 'AR'}
       </span>
     </button>

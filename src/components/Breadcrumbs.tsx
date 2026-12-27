@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronLeft, Home } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NAV_ITEMS } from '../constants';
 
 export default function Breadcrumbs() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === 'ar';
   const location = useLocation();
   const pathnames = location.pathname.split('/').filter((x) => x);
 
@@ -49,13 +50,15 @@ export default function Breadcrumbs() {
     return key ? key : path.replace(/^\//, '');
   };
 
+  const Separator = isRtl ? ChevronLeft : ChevronRight;
+
   return (
-    <nav className="flex py-4 overflow-x-auto no-scrollbar" aria-label="Breadcrumb">
-      <ol className="inline-flex items-center space-x-1 space-x-reverse md:space-x-2 md:space-x-reverse text-sm font-medium">
+    <nav className="flex py-3 overflow-x-auto no-scrollbar" aria-label="Breadcrumb">
+      <ol className="inline-flex items-center gap-1.5 text-xs font-semibold">
         <li className="inline-flex items-center">
-          <Link to="/" className="inline-flex items-center text-slate-500 hover:text-blue-600 transition-colors">
-            <Home className="w-4 h-4 ml-2" />
-            {t('nav.home')}
+          <Link to="/" className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-[#9F7A32] dark:hover:text-[#DFB86B] transition-colors whitespace-nowrap">
+            <Home className="w-3.5 h-3.5" />
+            <span>{t('nav.home')}</span>
           </Link>
         </li>
         {pathnames.map((value, index) => {
@@ -64,14 +67,14 @@ export default function Breadcrumbs() {
           const titleKey = getTitle(to);
 
           return (
-            <li key={to} className="flex items-center">
-              <ChevronLeft className="w-4 h-4 text-slate-400 mx-1" />
+            <li key={to} className="flex items-center gap-1.5">
+              <Separator className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
               {last ? (
-                <span className="text-blue-600 font-bold" aria-current="page">
+                <span className="text-[#0B1B3B] dark:text-[#DFB86B] font-bold whitespace-nowrap" aria-current="page">
                   {t(titleKey)}
                 </span>
               ) : (
-                <Link to={to} className="text-slate-500 hover:text-blue-600 transition-colors">
+                <Link to={to} className="text-slate-500 dark:text-slate-400 hover:text-[#9F7A32] dark:hover:text-[#DFB86B] transition-colors whitespace-nowrap">
                   {t(titleKey)}
                 </Link>
               )}

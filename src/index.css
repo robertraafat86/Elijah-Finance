@@ -1,24 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Adobe Arabic", "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
-  
-  /* Modern Professional Palette */
-  --color-primary: #0f172a; /* Deep Slate */
-  --color-accent: #3b82f6; /* Modern Blue */
-  --color-success: #10b981; /* Emerald */
-  --color-secondary: #f8fafc; /* Light Gray */
-  --color-muted: #64748b; /* Muted Slate */
-  --color-border: #e2e8f0; /* Soft Border */
+  --font-sans: "Cairo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Modern Shadows */
-  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
-  --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  /* Elijah Corporate Luxury Palette — Sovereign Navy & Metallic Gold */
+  --color-primary: #0b1b3b; /* Sovereign Navy */
+  --color-primary-light: #132a54; /* Elevated Navy */
+  --color-primary-hover: #1a366b; /* Interactive Navy */
+  --color-accent: #c69c4d; /* Metallic Gold */
+  --color-accent-light: #dfb86b; /* Highlight Gold */
+  --color-accent-dark: #9f7a32; /* Deep Accessible Gold */
+  --color-success: #0d7a5f; /* Refined Emerald */
+  --color-secondary: #f8f9fb; /* Calm Alabaster */
+  --color-muted: #5a677e; /* Refined Slate */
+  --color-border: #e2e6ee; /* Hairline Border */
+
+  /* Shadows */
+  --shadow-glass: 0 8px 30px 0 rgba(11, 27, 59, 0.06);
+  --shadow-premium: 0 12px 32px -8px rgba(11, 27, 59, 0.08), 0 4px 12px -4px rgba(11, 27, 59, 0.04);
+  --shadow-gold: 0 10px 28px -8px rgba(198, 156, 77, 0.35);
 
   @keyframes pulse-slow {
     0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.9; transform: scale(1.02); }
+    50% { opacity: 0.92; transform: scale(1.015); }
   }
   --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
@@ -26,33 +32,41 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     font-family: var(--font-sans);
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900;
+    @apply bg-[#F8F9FB] text-[#0B1B3B] antialiased selection:bg-[#C69C4D]/25 selection:text-[#0B1B3B] dark:bg-[#071126] dark:text-slate-100;
     direction: rtl;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-black tracking-tight text-slate-900;
+    @apply font-extrabold tracking-tight text-[#0B1B3B] dark:text-slate-50;
+    text-wrap: balance;
   }
 
-  /* Improved Table styles */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#C69C4D];
+  }
+
+  /* Refined Table styles */
   .table-container {
-    @apply overflow-hidden rounded-3xl border border-slate-200/60 bg-white shadow-premium;
+    @apply overflow-hidden rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] bg-white dark:bg-[#0D1B36] shadow-sm;
   }
 
   table {
     @apply w-full border-collapse;
+    font-variant-numeric: tabular-nums;
   }
 
   th {
-    @apply bg-slate-50/80 backdrop-blur-sm text-slate-700 font-extrabold text-xs uppercase tracking-wider px-6 py-5 text-right border-b border-slate-100;
+    @apply bg-[#F2F4F8] dark:bg-[#102246] text-[#0B1B3B] dark:text-[#DFB86B] font-bold text-xs px-5 py-4 text-right border-b border-[#E2E6EE] dark:border-[#1E2F52];
   }
 
   td {
-    @apply px-6 py-5 text-sm font-medium text-slate-600 border-b border-slate-50/50 transition-colors duration-200;
+    @apply px-5 py-4 text-sm font-medium text-slate-700 dark:text-slate-300 border-b border-[#EDF0F5] dark:border-[#1A2B4C] transition-colors duration-200;
   }
 
   tr:last-child td {
@@ -60,60 +74,108 @@
   }
 
   tr:hover td {
-    @apply bg-blue-50/30;
+    @apply bg-[#C69C4D]/[0.05] dark:bg-[#C69C4D]/[0.07];
   }
 
-  /* Modern Form Elements */
+  /* Refined Form Elements */
   input, select, textarea {
-    @apply w-full px-5 py-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all duration-300 placeholder:text-slate-400 font-medium;
+    @apply w-full px-4 py-3 rounded-xl border border-[#D7DCE6] dark:border-[#243963] bg-white dark:bg-[#0A162D] text-[#0B1B3B] dark:text-slate-100 focus:ring-2 focus:ring-[#C69C4D]/25 focus:border-[#C69C4D] outline-none transition-all duration-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-medium;
   }
 
   label {
-    @apply block text-sm font-black text-slate-700 mb-2 ml-1;
+    @apply block text-sm font-bold text-[#0B1B3B] dark:text-slate-200 mb-2;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Section spacing helper used across corporate pages */
+.section-padding {
+  @apply py-20 md:py-24;
 }
 
 /* Glassmorphism Utilities */
 .glass {
-  @apply bg-white/70 backdrop-blur-xl border border-white/20;
+  @apply bg-white/85 dark:bg-[#0D1B36]/85 backdrop-blur-lg border border-[#E2E6EE]/80 dark:border-[#243963]/70;
 }
 
 .glass-dark {
-  @apply bg-slate-900/80 backdrop-blur-xl border border-white/10;
+  @apply bg-[#0B1B3B]/90 backdrop-blur-xl border border-[#C69C4D]/20;
 }
 
-/* Custom UI Components */
+/* Corporate Card Systems — Single-elevation depth */
 .premium-card {
-  @apply bg-white rounded-[2.5rem] shadow-premium border border-slate-100 p-8 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1 hover:border-blue-100;
+  @apply bg-white dark:bg-[#0D1B36] rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] p-7 md:p-8 transition-all duration-200 shadow-[0_6px_24px_-8px_rgba(11,27,59,0.06)] hover:shadow-[0_16px_36px_-10px_rgba(11,27,59,0.12)] hover:-translate-y-0.5 hover:border-[#C69C4D]/55 dark:hover:border-[#C69C4D]/45;
 }
 
+.clean-card {
+  @apply bg-white dark:bg-[#0D1B36] rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] p-6 transition-all duration-200 shadow-[0_4px_18px_-8px_rgba(11,27,59,0.05)] hover:border-[#C69C4D]/50;
+}
+
+/* Brand Gradient Helpers */
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900;
+  @apply bg-clip-text text-transparent bg-gradient-to-l from-[#9F7A32] via-[#C69C4D] to-[#0B1B3B] dark:from-[#E5C580] dark:via-[#C69C4D] dark:to-[#F1D9A0];
 }
 
-.modern-scrollbar::-webkit-scrollbar {
-  width: 6px;
+.gold-gradient {
+  @apply bg-gradient-to-l from-[#B48A3B] via-[#C69C4D] to-[#DFB86B];
 }
-.modern-scrollbar::-webkit-scrollbar-track {
+
+.navy-gradient {
+  @apply bg-gradient-to-br from-[#0B1B3B] via-[#10244D] to-[#071126];
+}
+
+.gold-divider {
+  @apply h-[2px] w-16 bg-gradient-to-l from-[#9F7A32] via-[#C69C4D] to-[#DFB86B] rounded-full;
+}
+
+/* Refined Scrollbar */
+.modern-scrollbar::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.modern-scrollbar::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
   @apply bg-transparent;
 }
-.modern-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+.modern-scrollbar::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/80 dark:bg-[#243963] rounded-full hover:bg-[#C69C4D]/60 transition-colors;
 }
 
 @layer components {
   .logo-container {
-    @apply flex items-center justify-center overflow-hidden transition-all duration-500;
+    @apply flex items-center justify-center overflow-hidden transition-all duration-300;
     width: 6cm;
     height: 4cm;
     max-width: 100%;
     @media (max-width: 640px) {
-       width: 4cm;
-       height: 2.6cm;
+      width: 4cm;
+      height: 2.6cm;
     }
   }
-  
+
   .logo-img {
     @apply w-full h-full object-contain block;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
   }
 }

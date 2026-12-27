@@ -55,7 +55,7 @@
       }
     </script>
     <link rel="manifest" href="./manifest.json" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#0b1b3b" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="ايليجا" />
@@ -64,28 +64,29 @@
       #loading-screen {
         position: fixed;
         inset: 0;
-        background: white;
+        background: #0b1b3b;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         z-index: 9999;
-        transition: opacity 0.5s ease-out;
+        transition: opacity 0.45s ease-out;
       }
       .loader {
-        width: 48px;
-        height: 48px;
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #2563eb;
+        width: 44px;
+        height: 44px;
+        border: 3px solid rgba(223, 184, 107, 0.22);
+        border-top: 3px solid #dfb86b;
         border-radius: 50%;
-        animation: spin 1s linear infinite;
-        margin-bottom: 20px;
+        animation: spin 0.9s linear infinite;
+        margin-bottom: 18px;
       }
       .loader-text {
-        font-family: system-ui, -apple-system, sans-serif;
-        font-weight: 900;
-        color: #1e293b;
-        letter-spacing: -0.025em;
+        font-family: "Cairo", system-ui, -apple-system, sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: #f4e6c7;
+        letter-spacing: -0.01em;
         direction: rtl;
       }
       @keyframes spin {

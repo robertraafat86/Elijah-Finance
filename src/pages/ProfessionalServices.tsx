@@ -20,8 +20,6 @@ import { cn } from '../lib/utils';
 interface ServiceItem {
   id: string;
   icon: React.ReactNode;
-  bgGrad: string;
-  iconColor: string;
   titleAr: string;
   titleEn: string;
   descAr: string;
@@ -34,7 +32,7 @@ interface ServiceItem {
 }
 
 export default function ProfessionalServices() {
-  const { i18n, t } = useTranslation();
+  const { i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
   
   // State for request service modal
@@ -47,9 +45,7 @@ export default function ProfessionalServices() {
   const servicesData: ServiceItem[] = [
     {
       id: 'financial_statements',
-      icon: <FileSpreadsheet className="w-6 h-6" />,
-      bgGrad: "from-blue-500/10 to-indigo-500/10 dark:from-blue-500/20 dark:to-indigo-500/20",
-      iconColor: "text-blue-600 dark:text-blue-400",
+      icon: <FileSpreadsheet className="w-5 h-5" />,
       titleAr: "إعداد القوائم المالية",
       titleEn: "Financial Statements",
       descAr: "إعداد وتجهيز الميزانيات العمومية، قوائم الدخل، التدفقات النقدية، والتغير في حقوق الملكية بدقة عالية وفقاً لمعايير المحاسبة.",
@@ -70,9 +66,7 @@ export default function ProfessionalServices() {
     },
     {
       id: 'internal_audit',
-      icon: <ShieldCheck className="w-6 h-6" />,
-      bgGrad: "from-emerald-500/10 to-teal-500/10 dark:from-emerald-500/20 dark:to-teal-500/20",
-      iconColor: "text-emerald-600 dark:text-emerald-400",
+      icon: <ShieldCheck className="w-5 h-5" />,
       titleAr: "المراجعة الداخلية",
       titleEn: "Internal Audit",
       descAr: "تقييم أنظمة الرقابة الداخلية وإدارة المخاطر للتأكد من كفاءة العمليات وحماية الأصول من التلاعب والأخطاء.",
@@ -93,9 +87,7 @@ export default function ProfessionalServices() {
     },
     {
       id: 'tax_services',
-      icon: <Receipt className="w-6 h-6" />,
-      bgGrad: "from-rose-500/10 to-red-500/10 dark:from-rose-500/20 dark:to-red-500/20",
-      iconColor: "text-rose-600 dark:text-rose-400",
+      icon: <Receipt className="w-5 h-5" />,
       titleAr: "الخدمات الضريبية",
       titleEn: "Tax Services",
       descAr: "تقديم وتجهيز كافة الإقرارات الضريبية، ضريبة كسب العمل والقيمة المضافة، وضمان الامتثال التام مع تجنب الغرامات.",
@@ -116,9 +108,7 @@ export default function ProfessionalServices() {
     },
     {
       id: 'payroll',
-      icon: <Users className="w-6 h-6" />,
-      bgGrad: "from-violet-500/10 to-purple-500/10 dark:from-violet-500/20 dark:to-purple-500/20",
-      iconColor: "text-violet-600 dark:text-violet-400",
+      icon: <Users className="w-5 h-5" />,
       titleAr: "إعداد الرواتب",
       titleEn: "Payroll",
       descAr: "احتساب الأجور والرواتب الشهرية، الاستقطاعات، التأمينات الاجتماعية والضرائب المستقطعة بدقة وسرعة متناهية.",
@@ -139,9 +129,7 @@ export default function ProfessionalServices() {
     },
     {
       id: 'accounting_systems',
-      icon: <Settings className="w-6 h-6" />,
-      bgGrad: "from-cyan-500/10 to-sky-500/10 dark:from-cyan-500/20 dark:to-sky-500/20",
-      iconColor: "text-cyan-600 dark:text-cyan-400",
+      icon: <Settings className="w-5 h-5" />,
       titleAr: "الأنظمة المحاسبية",
       titleEn: "Accounting Systems",
       descAr: "تأسيس وهيكلة دليل الحسابات والدورة المستندية الرقمية لتناسب طبيعة وحجم نشاط شركتك لضمان تدفق البيانات بسلاسة.",
@@ -162,9 +150,7 @@ export default function ProfessionalServices() {
     },
     {
       id: 'financial_consulting',
-      icon: <HelpCircle className="w-6 h-6" />,
-      bgGrad: "from-fuchsia-500/10 to-pink-500/10 dark:from-fuchsia-500/20 dark:to-pink-500/20",
-      iconColor: "text-fuchsia-600 dark:text-fuchsia-400",
+      icon: <HelpCircle className="w-5 h-5" />,
       titleAr: "الاستشارات المالية",
       titleEn: "Financial Consulting",
       descAr: "تقديم تحليلات مالية متطورة، دراسات جدوى، ودعم اتخاذ القرارات الاستراتيجية لتعزيز ربحية أعمالكم واستقرارها.",
@@ -202,21 +188,18 @@ export default function ProfessionalServices() {
   };
 
   return (
-    <div className="py-8 max-w-7xl mx-auto px-4 sm:px-6">
-      
-      {/* Header section with dynamic breadcrumb badge */}
+    <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6">
+      {/* Header section */}
       <div className="mb-12 text-center max-w-3xl mx-auto space-y-4">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 rounded-full text-xs font-black border border-blue-100 dark:border-blue-900/40 shadow-xs"
-        >
-          <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-          <span>{isRtl ? "خدماتنا المهنية المعتمدة" : "Our Certified Professional Services"}</span>
-        </motion.div>
+        <div className="flex items-center justify-center gap-3">
+          <span className="gold-divider" />
+          <span className="text-xs font-bold text-[#9F7A32] dark:text-[#DFB86B] tracking-wide">
+            {isRtl ? "خدماتنا المهنية المعتمدة" : "Our Certified Professional Services"}
+          </span>
+          <span className="gold-divider" />
+        </div>
         
-        <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white leading-tight">
+        <h1 className="text-3xl md:text-5xl font-black text-[#0B1B3B] dark:text-white leading-tight">
           {isRtl ? (
             <>الخدمات المحاسبية <span className="gradient-text">المهنية المتخصصة</span></>
           ) : (
@@ -224,7 +207,7 @@ export default function ProfessionalServices() {
           )}
         </h1>
         
-        <p className="text-[15px] md:text-[17px] leading-[1.7] text-slate-500 dark:text-neutral-400 font-medium">
+        <p className="text-base md:text-[17px] leading-[1.7] text-slate-600 dark:text-slate-300 font-medium">
           {isRtl ? (
             "نقدم باقة من الخدمات المالية والمحاسبية المتكاملة المصممة خصيصاً لتلبية احتياجات أعمالكم ومطابقتها للمعايير والأنظمة."
           ) : (
@@ -234,7 +217,7 @@ export default function ProfessionalServices() {
       </div>
 
       {/* Grid of the 6 Professional Services */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {servicesData.map((service, index) => {
           const serviceTitle = isRtl ? service.titleAr : service.titleEn;
           const serviceDesc = isRtl ? service.descAr : service.descEn;
@@ -244,14 +227,14 @@ export default function ProfessionalServices() {
           return (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="flex flex-col h-full bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800/80 shadow-xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden relative group"
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="flex flex-col h-full bg-white dark:bg-[#0D1B36] rounded-2xl border border-[#E2E6EE] dark:border-[#1E2F52] shadow-[0_8px_30px_-16px_rgba(11,27,59,0.18)] hover:border-[#C69C4D]/60 hover:-translate-y-1 transition-all duration-300 overflow-hidden relative group"
             >
               {/* Card Image */}
-              <div className="h-52 w-full overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent z-10" />
+              <div className="h-48 w-full overflow-hidden relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3B]/80 via-[#0B1B3B]/20 to-transparent z-10" />
                 <img 
                   src={service.imageUrl} 
                   alt={serviceTitle}
@@ -260,35 +243,33 @@ export default function ProfessionalServices() {
                   loading="lazy"
                 />
                 
-                {/* Float Icon Badge */}
-                <div className="absolute bottom-4 right-4 z-20 flex items-center gap-3">
-                  <div className={cn("p-3 rounded-xl shrink-0 bg-white/95 dark:bg-slate-900/95 shadow-md", service.iconColor)}>
+                {/* Icon Badge */}
+                <div className={cn("absolute bottom-3.5 z-20", isRtl ? "right-4" : "left-4")}>
+                  <div className="p-2.5 rounded-xl bg-[#0B1B3B] text-[#DFB86B] border border-[#C69C4D]/40 shadow-md">
                     {service.icon}
                   </div>
                 </div>
               </div>
               
               {/* Service content */}
-              <div className="p-8 flex-1 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <h3 className="text-xl md:text-2xl font-black text-slate-800 dark:text-neutral-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              <div className={cn("p-7 flex-1 flex flex-col justify-between space-y-5", isRtl ? "text-right" : "text-left")}>
+                <div className="space-y-3.5">
+                  <h3 className="text-xl font-extrabold text-[#0B1B3B] dark:text-white group-hover:text-[#9F7A32] dark:group-hover:text-[#DFB86B] transition-colors">
                     {serviceTitle}
                   </h3>
-                  <p className="text-[14px] md:text-[15px] leading-[1.6] text-slate-500 dark:text-neutral-400 font-medium">
+                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
                     {serviceDesc}
                   </p>
 
                   {/* Benefits bullet list */}
                   <div className="pt-2 space-y-2.5">
-                    <p className="text-xs font-black text-slate-400 dark:text-neutral-500 uppercase tracking-wider">
+                    <p className="text-xs font-bold text-[#9F7A32] dark:text-[#DFB86B]">
                       {isRtl ? "المزايا والفوائد الرئيسية:" : "Key Benefits & Features:"}
                     </p>
                     <ul className="space-y-2">
                       {serviceBenefits.map((benefit, bIdx) => (
-                        <li key={bIdx} className="flex items-start gap-2 text-xs md:text-sm text-slate-600 dark:text-neutral-300 font-semibold leading-relaxed">
-                          <span className="p-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          </span>
+                        <li key={bIdx} className="flex items-start gap-2 text-xs md:text-[13px] text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+                          <Check className="w-4 h-4 text-[#9F7A32] dark:text-[#DFB86B] shrink-0 mt-0.5 stroke-[2.5]" />
                           <span>{benefit}</span>
                         </li>
                       ))}
@@ -298,22 +279,20 @@ export default function ProfessionalServices() {
               </div>
 
               {/* Action Buttons Footer */}
-              <div className="px-8 pb-8 pt-4 flex flex-col gap-3 shrink-0 border-t border-slate-50 dark:border-slate-800/40 bg-slate-50/30 dark:bg-slate-900/10">
-                {/* 1. Request Service Modal trigger */}
+              <div className="px-7 pb-7 pt-4 flex flex-col gap-2.5 shrink-0 border-t border-[#E2E6EE] dark:border-[#1E2F52] bg-[#F8F9FB]/60 dark:bg-[#071126]/40">
                 <button
                   onClick={() => setSelectedService(service)}
-                  className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-black py-3.5 px-5 rounded-2xl text-[14px] transition-all duration-200 active:scale-95 shadow-lg shadow-blue-500/10 flex items-center justify-center gap-2 cursor-pointer border-none"
+                  className="w-full bg-[#0B1B3B] hover:bg-[#132A54] text-white border border-[#C69C4D]/35 font-bold py-3 px-4 rounded-xl text-sm transition-colors active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <CheckCircle className="w-4 h-4" />
+                  <CheckCircle className="w-4 h-4 text-[#DFB86B]" />
                   <span>{isRtl ? "اطلب الخدمة الآن" : "Request Service"}</span>
                 </button>
 
-                {/* 2. Direct WhatsApp query */}
                 <a
                   href={`https://wa.me/201208538580?text=${encodeURIComponent(waMessage)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-[#25D366] hover:bg-[#20ba59] text-white font-black py-3.5 px-5 rounded-2xl text-[14px] transition-all duration-200 active:scale-95 shadow-md shadow-emerald-500/10 flex items-center justify-center gap-2 cursor-pointer no-underline"
+                  className="w-full bg-[#1FA855] hover:bg-[#198E47] text-white font-bold py-3 px-4 rounded-xl text-sm transition-colors active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer no-underline"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>{isRtl ? "تواصل عبر واتساب" : "Contact on WhatsApp"}</span>
@@ -324,43 +303,46 @@ export default function ProfessionalServices() {
         })}
       </div>
 
-      {/* Interactive Service Request Drawer / Modal Overlay */}
+      {/* Interactive Service Request Modal Overlay */}
       <AnimatePresence>
         {selectedService && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop filter blur */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedService(null)}
-              className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#071126]/70 backdrop-blur-sm"
             />
 
-            {/* Modal Body Card */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-2xl p-8 overflow-hidden z-10"
+              exit={{ opacity: 0, scale: 0.94, y: 16 }}
+              className={cn(
+                "relative w-full max-w-lg bg-white dark:bg-[#0D1B36] rounded-2xl border border-[#C69C4D]/35 shadow-2xl p-7 sm:p-8 overflow-hidden z-10",
+                isRtl ? "text-right" : "text-left"
+              )}
             >
-              {/* Top Accent line */}
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-blue-600" />
+              <div className="absolute top-0 left-0 right-0 h-[3px] gold-gradient" />
 
-              {/* Close Button */}
               <button
                 onClick={() => setSelectedService(null)}
-                className="absolute top-6 left-6 md:left-auto md:right-6 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer border-none bg-transparent"
+                aria-label={isRtl ? "إغلاق" : "Close"}
+                className={cn(
+                  "absolute top-5 p-2 rounded-lg text-slate-400 hover:text-[#0B1B3B] dark:hover:text-white hover:bg-[#F8F9FB] dark:hover:bg-[#132A54] transition-colors cursor-pointer",
+                  isRtl ? "left-5" : "right-5"
+                )}
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <div>
-                  <span className="text-[10px] font-black tracking-widest text-blue-600 dark:text-blue-400 uppercase">
+                  <span className="text-xs font-bold text-[#9F7A32] dark:text-[#DFB86B]">
                     {isRtl ? "طلب حجز الخدمة" : "Service Booking Request"}
                   </span>
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+                  <h3 className="text-2xl font-black text-[#0B1B3B] dark:text-white mt-1">
                     {isRtl ? selectedService.titleAr : selectedService.titleEn}
                   </h3>
                 </div>
@@ -369,16 +351,16 @@ export default function ProfessionalServices() {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="py-12 text-center space-y-4"
+                    className="py-10 text-center space-y-4"
                   >
-                    <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto text-2xl font-black shadow-inner">
+                    <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900 rounded-full flex items-center justify-center mx-auto text-2xl font-black">
                       ✓
                     </div>
                     <div className="space-y-2">
-                      <h4 className="text-xl font-bold text-slate-900 dark:text-white">
+                      <h4 className="text-xl font-bold text-[#0B1B3B] dark:text-white">
                         {isRtl ? "تم إرسال طلبكم بنجاح!" : "Request Sent Successfully!"}
                       </h4>
-                      <p className="text-sm text-slate-500 dark:text-neutral-400 font-medium">
+                      <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">
                         {isRtl 
                           ? "شكراً لاهتمامكم. سنقوم بالرد والتواصل معكم في أقرب وقت لتنسيق تفاصيل الخدمة." 
                           : "Thank you for your interest. We will review your request and get back to you shortly."}
@@ -387,9 +369,8 @@ export default function ProfessionalServices() {
                   </motion.div>
                 ) : (
                   <form onSubmit={handleRequestServiceSubmit} className="space-y-4">
-                    {/* Client Name Input */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
+                      <label className="text-xs font-bold text-[#0B1B3B] dark:text-slate-200 block">
                         {isRtl ? "الاسم الكامل *" : "Full Name *"}
                       </label>
                       <input
@@ -398,13 +379,12 @@ export default function ProfessionalServices() {
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
                         placeholder={isRtl ? "مثال: أستاذ روبير رأفت" : "e.g., Robert Raafat"}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 text-slate-900 dark:text-neutral-100 transition-colors"
+                        className="w-full bg-[#F8F9FB] dark:bg-[#071126] border border-[#E2E6EE] dark:border-[#1E2F52] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#C69C4D] text-[#0B1B3B] dark:text-white transition-colors"
                       />
                     </div>
 
-                    {/* Client Phone Number Input */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
+                      <label className="text-xs font-bold text-[#0B1B3B] dark:text-slate-200 block">
                         {isRtl ? "رقم الهاتف / الواتساب *" : "Phone / WhatsApp Number *"}
                       </label>
                       <input
@@ -413,13 +393,12 @@ export default function ProfessionalServices() {
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
                         placeholder={isRtl ? "مثال: 01208538580" : "e.g., +20 1208538580"}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 text-slate-900 dark:text-neutral-100 transition-colors"
+                        className="w-full bg-[#F8F9FB] dark:bg-[#071126] border border-[#E2E6EE] dark:border-[#1E2F52] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#C69C4D] text-[#0B1B3B] dark:text-white transition-colors tabular-nums"
                       />
                     </div>
 
-                    {/* Client Notes / Requirements Input */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
+                      <label className="text-xs font-bold text-[#0B1B3B] dark:text-slate-200 block">
                         {isRtl ? "ملاحظات أو تفاصيل إضافية" : "Additional details / Notes"}
                       </label>
                       <textarea
@@ -427,22 +406,19 @@ export default function ProfessionalServices() {
                         value={clientNotes}
                         onChange={(e) => setClientNotes(e.target.value)}
                         placeholder={isRtl ? "اكتب هنا أي تفاصيل أو متطلبات خاصة بشركتك..." : "Write any details or custom requirements here..."}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 text-slate-900 dark:text-neutral-100 transition-colors resize-none"
+                        className="w-full bg-[#F8F9FB] dark:bg-[#071126] border border-[#E2E6EE] dark:border-[#1E2F52] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#C69C4D] text-[#0B1B3B] dark:text-white transition-colors resize-none"
                       />
                     </div>
 
-                    {/* Submit Actions */}
-                    <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                      {/* Submit request button */}
+                    <div className="flex flex-col sm:flex-row gap-3 pt-3">
                       <button
                         type="submit"
-                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-black py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border-none"
+                        className="flex-1 bg-[#0B1B3B] hover:bg-[#132A54] text-white border border-[#C69C4D]/35 font-bold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <Send className="w-4 h-4" />
+                        <Send className={cn("w-4 h-4 text-[#DFB86B]", isRtl && "rotate-180")} />
                         <span>{isRtl ? "إرسال طلب الحجز" : "Send Request"}</span>
                       </button>
 
-                      {/* Instant WhatsApp fallback */}
                       <a
                         href={`https://wa.me/201208538580?text=${encodeURIComponent(
                           isRtl 
@@ -451,7 +427,7 @@ export default function ProfessionalServices() {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 px-6 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer no-underline"
+                        className="bg-[#1FA855] hover:bg-[#198E47] text-white font-bold py-3 px-5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer no-underline"
                       >
                         <Phone className="w-4 h-4" />
                         <span>{isRtl ? "واتساب مباشر" : "Direct WhatsApp"}</span>
@@ -464,7 +440,6 @@ export default function ProfessionalServices() {
           </div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }

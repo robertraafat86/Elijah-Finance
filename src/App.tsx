@@ -129,7 +129,7 @@ export default function App() {
   return (
     <Router>
       <SEOManager />
-      <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 flex flex-col font-sans transition-colors duration-500">
+      <div className="min-h-screen bg-[#F8F9FB] dark:bg-[#071126] flex flex-col font-sans transition-colors duration-300">
         <ScrollToTop />
         
         {/* Topbar Navigation Header */}
@@ -159,18 +159,18 @@ export default function App() {
         {/* Dynamic margin shifted Content Body area */}
         <main 
           className={cn(
-            "flex-grow pt-24 lg:pt-24 px-4 sm:px-6 transition-all duration-300", 
+            "flex-grow pt-16 px-0 transition-all duration-300", 
             layoutMarginClass
           )}
         >
-          <div className="container mx-auto py-2">
+          <div className="container mx-auto px-4 sm:px-6 pt-3">
             <Breadcrumbs />
           </div>
           <ErrorBoundary>
             <Suspense fallback={
               <div className="flex flex-col items-center justify-center min-h-[60vh] p-8">
-                <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-                <p className="text-xs text-slate-400 font-bold">
+                <div className="w-10 h-10 border-[3px] border-[#C69C4D]/25 border-t-[#C69C4D] rounded-full animate-spin mb-4"></div>
+                <p className="text-xs text-[#0B1B3B]/70 dark:text-[#DFB86B]/80 font-bold">
                   {isRtl ? 'جاري التحميل...' : 'Loading...'}
                 </p>
               </div>
@@ -178,7 +178,7 @@ export default function App() {
               <motion.div
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Routes>
                   <Route path="/" element={<Home />} />

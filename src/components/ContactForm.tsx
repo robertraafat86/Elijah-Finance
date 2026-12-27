@@ -47,25 +47,29 @@ export default function ContactForm() {
     <div className="w-full">
       {status === 'success' ? (
         <div className="text-center py-12 space-y-4" aria-live="polite">
-          <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto animate-bounce" />
-          <h3 className="text-2xl font-bold text-gray-900">{t('contact_form.success_title')}</h3>
-          <p className="text-gray-600">{t('contact_form.success_desc')}</p>
+          <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto border border-emerald-200 dark:border-emerald-900">
+            <CheckCircle2 className="w-9 h-9" />
+          </div>
+          <h3 className="text-2xl font-black text-[#0B1B3B] dark:text-white">{t('contact_form.success_title')}</h3>
+          <p className="text-slate-600 dark:text-slate-300 text-sm">{t('contact_form.success_desc')}</p>
           <button 
             onClick={() => setStatus('idle')}
-            className="text-blue-600 font-bold hover:underline transition-all"
+            className="text-[#9F7A32] dark:text-[#DFB86B] font-bold hover:underline transition-all cursor-pointer"
           >
             {t('contact_form.send_another')}
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <label htmlFor="name" className="text-sm font-bold text-gray-700">{t('contact_form.fullname')}</label>
+            <label htmlFor="name" className="text-sm font-bold text-[#0B1B3B] dark:text-slate-200 block">
+              {t('contact_form.fullname')}
+            </label>
             <input
               type="text"
               id="name"
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all dark:bg-slate-900 dark:border-slate-800 dark:text-white"
+              className="w-full px-4 py-3 rounded-xl border border-[#E2E6EE] dark:border-[#1E2F52] bg-[#F8F9FB] dark:bg-[#071126] text-[#0B1B3B] dark:text-white focus:ring-2 focus:ring-[#C69C4D]/25 focus:border-[#C69C4D] outline-none transition-all text-sm font-medium"
               placeholder={t('contact_form.name_placeholder')}
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -73,14 +77,20 @@ export default function ContactForm() {
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="phone" className="text-sm font-bold text-gray-700">{t('contact_form.phone')}</label>
+            <label htmlFor="phone" className="text-sm font-bold text-[#0B1B3B] dark:text-slate-200 block">
+              {t('contact_form.phone')}
+            </label>
             <input
               type="tel"
               id="phone"
               required
               aria-invalid={!!phoneError}
               aria-describedby={phoneError ? "phone-error" : undefined}
-              className={`w-full px-4 py-3 rounded-xl border ${phoneError ? 'border-red-500 focus:ring-red-500' : 'border-gray-200 focus:ring-blue-600'} focus:ring-2 focus:border-transparent outline-none transition-all dark:bg-slate-900 dark:border-slate-800 dark:text-white`}
+              className={`w-full px-4 py-3 rounded-xl border bg-[#F8F9FB] dark:bg-[#071126] text-[#0B1B3B] dark:text-white ${
+                phoneError 
+                  ? 'border-red-500 focus:ring-red-500/20 focus:border-red-500' 
+                  : 'border-[#E2E6EE] dark:border-[#1E2F52] focus:ring-[#C69C4D]/25 focus:border-[#C69C4D]'
+              } focus:ring-2 outline-none transition-all text-sm font-medium tabular-nums`}
               placeholder={t('contact_form.phone_placeholder')}
               value={formData.phone}
               onChange={(e) => {
@@ -89,19 +99,21 @@ export default function ContactForm() {
               }}
             />
             {phoneError && (
-              <p id="phone-error" className="text-xs text-red-500 font-bold flex items-center gap-1.5 mt-1 animate-pulse" role="alert">
-                <AlertCircle className="w-3.5 h-3.5" />
+              <p id="phone-error" className="text-xs text-red-600 dark:text-red-400 font-bold flex items-center gap-1.5 mt-1" role="alert">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{phoneError}</span>
               </p>
             )}
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="service" className="text-sm font-bold text-gray-700">{t('contact_form.required_service')}</label>
+            <label htmlFor="service" className="text-sm font-bold text-[#0B1B3B] dark:text-slate-200 block">
+              {t('contact_form.required_service')}
+            </label>
             <select
               id="service"
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all bg-white dark:bg-slate-900 dark:border-slate-800 dark:text-white"
+              className="w-full px-4 py-3 rounded-xl border border-[#E2E6EE] dark:border-[#1E2F52] bg-[#F8F9FB] dark:bg-[#071126] text-[#0B1B3B] dark:text-white focus:ring-2 focus:ring-[#C69C4D]/25 focus:border-[#C69C4D] outline-none transition-all text-sm font-medium"
               value={formData.service}
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
             >
@@ -114,8 +126,8 @@ export default function ContactForm() {
           </div>
 
           {status === 'error' && (
-            <div className="flex items-center gap-2 text-red-500 text-sm bg-red-50 p-3 rounded-lg dark:bg-red-950/20" role="alert" aria-live="assertive">
-              <AlertCircle className="w-4 h-4" />
+            <div className="flex items-center gap-2 text-red-600 dark:text-red-400 text-sm bg-red-50 dark:bg-red-950/30 p-3 rounded-xl border border-red-200 dark:border-red-900" role="alert" aria-live="assertive">
+              <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{t('contact_form.error_msg')}</span>
             </div>
           )}
@@ -123,12 +135,12 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-70 cursor-pointer shadow-md shadow-blue-500/10"
+            className="w-full bg-[#0B1B3B] hover:bg-[#132A54] text-white border border-[#C69C4D]/35 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5 transition-colors disabled:opacity-70 cursor-pointer shadow-sm"
           >
             {status === 'loading' ? t('contact_form.sending') : (
               <>
-                {t('contact_form.submit')}
-                <Send className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
+                <span>{t('contact_form.submit')}</span>
+                <Send className={`w-4 h-4 text-[#DFB86B] ${isRtl ? 'rotate-180' : ''}`} />
               </>
             )}
           </button>

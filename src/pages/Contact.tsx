@@ -26,82 +26,103 @@ export default function Contact() {
   return (
     <div className={cn("flex flex-col", isRtl ? "text-right" : "text-left")}>
       {/* Header */}
-      <section className="bg-white border-b border-slate-100 py-16">
+      <section className="bg-[#0B1B3B] py-16 lg:py-20 text-white relative overflow-hidden">
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] gold-gradient" />
         <div className="container mx-auto px-6">
-          <div className={cn("max-w-3xl space-y-4", !isRtl && "ml-0")}>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-900">{t('contact.title')}</h1>
-            <p className="text-xl text-slate-600 leading-relaxed">
+          <div className="max-w-3xl space-y-5">
+            <div className="gold-divider" />
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight">
+              {t('contact.title')}
+            </h1>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               {t('contact.subtitle')}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-slate-50">
+      <section className="py-20 bg-[#F8F9FB] dark:bg-[#071126]">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             {/* Contact Info */}
-            <div className={cn("space-y-12", !isRtl && "lg:order-1")}>
-              <div className="space-y-6">
-                <h2 className="text-3xl font-bold text-slate-900 tracking-tight">{t('contact.direct_info')}</h2>
-                <p className="text-slate-500">{t('contact.direct_desc')}</p>
+            <div className="space-y-8">
+              <div className="space-y-3">
+                <h2 className="text-2xl md:text-3xl font-black text-[#0B1B3B] dark:text-white tracking-tight">
+                  {t('contact.direct_info')}
+                </h2>
+                <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base">
+                  {t('contact.direct_desc')}
+                </p>
               </div>
 
               <div className="grid grid-cols-1 gap-4">
-                <div className={cn("clean-card bg-white flex items-center gap-6 group hover:border-blue-600 transition-colors", !isRtl && "flex-row-reverse")}>
-                  <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                    <Phone className="w-6 h-6" />
+                <div className="clean-card flex items-center gap-5 group hover:border-[#C69C4D]/60 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-[#0B1B3B] dark:bg-[#132A54] text-[#DFB86B] border border-[#C69C4D]/25 rounded-xl flex items-center justify-center">
+                    <Phone className="w-5 h-5" />
                   </div>
-                  <div className={cn(!isRtl && "text-left flex-grow")}>
-                    <h4 className="font-bold text-slate-900">{t('contact.whatsapp_label')}</h4>
-                    <a href="https://wa.me/201208538580" target="_blank" rel="noopener noreferrer" className="text-slate-500 text-sm hover:text-blue-600 transition-colors">01208538580</a>
-                  </div>
-                </div>
-
-                <div className={cn("clean-card bg-white flex items-center gap-6 group hover:border-blue-600 transition-colors", !isRtl && "flex-row-reverse")}>
-                  <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                    <Mail className="w-6 h-6" />
-                  </div>
-                  <div className={cn(!isRtl && "text-left flex-grow")}>
-                    <h4 className="font-bold text-slate-900">{t('contact.email_label')}</h4>
-                    <a href="mailto:robert.raafat.86@gmail.com" className="text-slate-500 text-sm hover:text-blue-600 transition-colors">robert.raafat.86@gmail.com</a>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-[#0B1B3B] dark:text-white text-sm">{t('contact.whatsapp_label')}</h4>
+                    <a 
+                      href="https://wa.me/201208538580" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="text-slate-600 dark:text-slate-300 text-sm hover:text-[#9F7A32] dark:hover:text-[#DFB86B] transition-colors tabular-nums"
+                    >
+                      01208538580
+                    </a>
                   </div>
                 </div>
 
-                <div className={cn("clean-card bg-white flex items-center gap-6 group hover:border-blue-600 transition-colors", !isRtl && "flex-row-reverse")}>
-                  <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                    <MapPin className="w-6 h-6" />
+                <div className="clean-card flex items-center gap-5 group hover:border-[#C69C4D]/60 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-[#0B1B3B] dark:bg-[#132A54] text-[#DFB86B] border border-[#C69C4D]/25 rounded-xl flex items-center justify-center">
+                    <Mail className="w-5 h-5" />
                   </div>
-                  <div className={cn(!isRtl && "text-left flex-grow")}>
-                    <h4 className="font-bold text-slate-900">{t('contact.location_label')}</h4>
-                    <p className="text-slate-500 text-sm">{t('contact.location_value')}</p>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-[#0B1B3B] dark:text-white text-sm">{t('contact.email_label')}</h4>
+                    <a 
+                      href="mailto:robert.raafat.86@gmail.com" 
+                      className="text-slate-600 dark:text-slate-300 text-sm hover:text-[#9F7A32] dark:hover:text-[#DFB86B] transition-colors break-words"
+                    >
+                      robert.raafat.86@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="clean-card flex items-center gap-5 group hover:border-[#C69C4D]/60 transition-colors">
+                  <div className="w-12 h-12 shrink-0 bg-[#0B1B3B] dark:bg-[#132A54] text-[#DFB86B] border border-[#C69C4D]/25 rounded-xl flex items-center justify-center">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-[#0B1B3B] dark:text-white text-sm">{t('contact.location_label')}</h4>
+                    <p className="text-slate-600 dark:text-slate-300 text-sm">{t('contact.location_value')}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4">
-                <div className="p-8 bg-slate-900 rounded-[2rem] text-white space-y-6 relative overflow-hidden text-center">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl"></div>
-                  <h3 className="text-xl font-bold relative z-10">{t('contact.quick_chat_title')}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed relative z-10">{t('contact.quick_chat_desc')}</p>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 bg-blue-600 text-white px-8 py-4 rounded-full font-bold hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20 relative z-10"
-                  >
-                    <MessageCircle className="w-6 h-6" />
-                    {t('common.chat_with_us')}
-                  </a>
-                </div>
+              <div className="p-8 bg-[#0B1B3B] border border-[#C69C4D]/35 rounded-2xl text-white space-y-5 text-center shadow-[0_20px_45px_-20px_rgba(11,27,59,0.45)]">
+                <h3 className="text-xl font-extrabold">{t('contact.quick_chat_title')}</h3>
+                <p className="text-slate-300 text-sm leading-relaxed max-w-md mx-auto">
+                  {t('contact.quick_chat_desc')}
+                </p>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-[#1FA855] hover:bg-[#198E47] text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-colors shadow-lg"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>{t('common.chat_with_us')}</span>
+                </a>
               </div>
             </div>
 
             {/* Form */}
-            <div className={cn("clean-card bg-white p-8 md:p-12", !isRtl && "lg:order-2")}>
-              <div className={cn("mb-10", !isRtl && "text-left")}>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">{t('contact.send_us_message')}</h3>
-                <p className="text-sm text-slate-500">{t('contact.form_desc')}</p>
+            <div className="clean-card p-8 md:p-11">
+              <div className="mb-8 space-y-2 pb-5 border-b border-[#E2E6EE] dark:border-[#1E2F52]">
+                <h3 className="text-2xl font-black text-[#0B1B3B] dark:text-white">
+                  {t('contact.send_us_message')}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300">{t('contact.form_desc')}</p>
               </div>
               <ContactForm />
             </div>
@@ -109,21 +130,21 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map Placeholder */}
-      <section className="h-96 bg-gray-100 relative overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center text-gray-400 font-bold">
+      {/* Map Section */}
+      <section className="h-96 bg-[#E2E6EE] dark:bg-[#0D1B36] relative overflow-hidden border-t border-[#E2E6EE] dark:border-[#1E2F52]">
+        <div className="absolute inset-0 flex items-center justify-center text-slate-500 font-bold">
           {t('contact.map_placeholder')}
         </div>
         <iframe 
+          title={t('contact.location_label')}
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.60385045057!2d31.18842328671875!3d30.05948380000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb29651159395!2sCairo%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1711654321000!5m2!1sen!2seg" 
           width="100%" 
           height="100%" 
-          style={{ border: 0 }} 
           allowFullScreen 
           loading="lazy" 
           referrerPolicy="no-referrer-when-downgrade"
-          className="grayscale opacity-50"
-        ></iframe>
+          className="border-0 grayscale opacity-70 dark:opacity-50 relative z-10"
+        />
       </section>
     </div>
   );

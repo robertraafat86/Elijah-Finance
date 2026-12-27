@@ -28,21 +28,20 @@ export default function WhatsAppButton() {
   return (
     <div 
       className={cn(
-        "fixed bottom-6 z-[999] flex items-center gap-3 transition-all duration-300",
-        isRtl ? "left-6" : "right-6"
+        "fixed bottom-5 z-[999] flex items-center gap-3 transition-all duration-200 no-print",
+        isRtl ? "left-5" : "right-5"
       )}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Tooltip badge text */}
+      {/* Tooltip label */}
       <div
         className={cn(
-          "bg-white dark:bg-slate-900 text-slate-850 dark:text-neutral-100 px-4 py-2.5 rounded-2xl border border-slate-150 dark:border-slate-800 text-xs font-black shadow-xl transition-all duration-300 scale-90 opacity-0 pointer-events-none flex items-center gap-2",
+          "bg-[#0B1B3B] text-white px-4 py-2 rounded-xl border border-[#C69C4D]/35 text-xs font-bold shadow-lg transition-all duration-200 scale-95 opacity-0 pointer-events-none whitespace-nowrap",
           hovered && "scale-100 opacity-100 pointer-events-auto",
           isRtl ? "order-2" : "order-1"
         )}
       >
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
         {isRtl ? "تواصل معنا مباشرة عبر واتساب" : "Chat with us live via WhatsApp"}
       </div>
 
@@ -53,18 +52,11 @@ export default function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label={isRtl ? "تواصل معنا عبر واتساب" : "Contact us on WhatsApp"}
         className={cn(
-          "w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-350 hover:scale-110 active:scale-95 group relative ring-4 ring-emerald-500/20 hover:ring-emerald-500/40 cursor-pointer",
+          "w-13 h-13 bg-[#1FA855] hover:bg-[#198E47] text-white rounded-full shadow-[0_10px_28px_-6px_rgba(31,168,85,0.5)] flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 active:scale-95 group relative ring-2 ring-white/80 dark:ring-[#0B1B3B] cursor-pointer",
           isRtl ? "order-1" : "order-2"
         )}
       >
-        {/* Radar concentric pulses */}
-        <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-25 group-hover:opacity-40 pointer-events-none" />
-        
-        {/* Animated Icon */}
-        <MessageCircle className="w-6 h-6 transition-transform duration-350 group-hover:rotate-[15deg]" />
-        
-        {/* Mini online indication dot */}
-        <span className="absolute top-1.5 right-1.5 w-3 h-3 bg-red-500 rounded-full border-2 border-[#25D366] animate-bounce" />
+        <MessageCircle className="w-6 h-6 transition-transform duration-200 group-hover:scale-105" />
       </a>
     </div>
   );
