@@ -17,6 +17,7 @@ import {
   ChevronLeft
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import DynamicGallery from '../components/DynamicGallery';
 
 export default function Scrap() {
   const { t, i18n } = useTranslation();
@@ -45,19 +46,19 @@ export default function Scrap() {
               </p>
             </div>
             
-            <div className="flex gap-3 shrink-0">
+            <div className="flex flex-wrap gap-3 shrink-0">
               <button 
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"
+                className="inline-flex items-center gap-2 bg-slate-900 dark:bg-[#C69C4D] text-white dark:text-[#0B1B3B] px-5 py-2.5 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-[#DFB86B] transition-all shadow-sm cursor-pointer text-sm"
               >
-                <Printer className="w-5 h-5" />
+                <Printer className="w-4 h-4" />
                 {t('common.print_btn')}
               </button>
               <button 
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 bg-white text-slate-900 border border-slate-200 px-6 py-3 rounded-xl font-bold hover:bg-slate-50 transition-all"
+                className="inline-flex items-center gap-2 bg-white dark:bg-[#0D1B36] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-[#1E2F52] px-5 py-2.5 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-[#132A54] transition-all cursor-pointer text-sm"
               >
-                <Download className="w-5 h-5" />
+                <Download className="w-4 h-4" />
                 {t('common.download_pdf')}
               </button>
             </div>
@@ -153,6 +154,14 @@ export default function Scrap() {
                      </div>
                   </div>
                </div>
+            </section>
+
+            {/* Visual Guide */}
+            <section className="bg-white dark:bg-[#0D1B36] rounded-3xl p-6 md:p-10 shadow-sm border border-slate-100 dark:border-[#1E2F52]">
+              <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-6">
+                {isRtl ? 'دليل مصور لإدارة الخردة والمخزون' : 'Scrap & Inventory Visual Guide'}
+              </h3>
+              <DynamicGallery tag="scrap" />
             </section>
           </div>
 

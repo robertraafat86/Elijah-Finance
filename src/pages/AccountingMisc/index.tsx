@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import { useToast } from '../../components/ToastProvider';
 import { 
   Search, 
   Plus,
@@ -155,6 +156,7 @@ interface Settlement {
 export default function AccountingMisc() {
   const { t, i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const { showToast } = useToast();
   const formatNumber = (num: number | undefined | null) => (num || 0).toLocaleString(isRtl ? 'ar-EG' : 'en-US');
   const location = useLocation();
   const navigate = useNavigate();
@@ -964,7 +966,7 @@ export default function AccountingMisc() {
     else if (activeSection === 'settlements') dataToExport = settlements;
 
     if (dataToExport.length === 0) {
-      alert('لا توجد بيانات لتصديرها');
+      showToast('لا توجد بيانات لتصديرها', 'warning');
       return;
     }
 

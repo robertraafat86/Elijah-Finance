@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useToast } from '../../components/ToastProvider';
 import { 
   Building, 
   Truck, 
@@ -99,6 +100,7 @@ const EduSection: React.FC<SectionProps> = ({ title, number, children }) => {
 export default function FixedAssets() {
   const { t, i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const { showToast } = useToast();
   
   // Tabs: 'edu' (Educational), 'register' (Practical Register), 'dashboard' (Charts & KPIs), 'journal_entries' (Accounting Links)
   const [activeTab, setActiveTab] = useState<'edu' | 'register' | 'dashboard' | 'journal_entries'>('edu');
@@ -382,14 +384,20 @@ export default function FixedAssets() {
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!assetForm.name || !assetForm.code || assetForm.costValue <= 0) {
-      alert(isRtl ? 'يرجى ملء جميع الحقول المطلوبة والتأكد من القيمة!' : 'Please fill all fields correctly!');
+      showToast(
+        isRtl ? 'يرجى ملء جميع الحقول المطلوبة والتأكد من القيمة!' : 'Please fill all fields correctly!',
+        'warning'
+      );
       return;
     }
 
     if (editingId) {
       // Edit
       setAssets(prev => prev.map(a => a.id === editingId ? { ...assetForm, id: editingId } : a));
-      alert(isRtl ? 'تم تحديث أصل الثابت بنجاح!' : 'Asset updated successfully!');
+      showToast(
+        isRtl ? 'تم تحديث الأصل الثابت بنجاح!' : 'Asset updated successfully!',
+        'success'
+      );
       setEditingId(null);
     } else {
       // Add
@@ -398,7 +406,10 @@ export default function FixedAssets() {
         id: 'as-' + Date.now().toString().slice(-4)
       };
       setAssets(prev => [...prev, newAsset]);
-      alert(isRtl ? 'تم إضافة الأصل الثابت بنجاح!' : 'New Fixed Asset added successfully!');
+      showToast(
+        isRtl ? 'تم إضافة الأصل الثابت بنجاح!' : 'New Fixed Asset added successfully!',
+        'success'
+      );
     }
 
     // Reset Form

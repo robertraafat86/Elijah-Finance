@@ -38,6 +38,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { useToast } from '../components/ToastProvider';
 
 // Types and Interfaces
 interface Invoice {
@@ -117,6 +118,7 @@ const INITIAL_INVOICES: Invoice[] = [
 export default function Membership() {
   const { i18n, t } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const { showToast } = useToast();
 
   // Active Tab: 'dashboard' | 'plans' | 'permissions' | 'billing'
   const [activeTab, setActiveTab] = useState<'dashboard' | 'plans' | 'permissions' | 'billing'>('dashboard');
@@ -359,7 +361,12 @@ export default function Membership() {
   const handleUpdateProfile = (e: React.FormEvent) => {
     e.preventDefault();
     saveState(profile, membership, invoices);
-    alert(isRtl ? "تم حفظ بيانات الملف الشخصي بنجاح!" : "Workspace profile saved successfully!");
+    showToast(
+      isRtl
+        ? 'تم حفظ بيانات الملف محلياً في المتصفح (وضع تجريبي بدون خادم حسابات).'
+        : 'Profile saved locally in your browser (demo mode — no account server).',
+      'info'
+    );
   };
 
   return (
@@ -1223,7 +1230,12 @@ export default function Membership() {
                         }
                       };
                       saveState(profile, updated, invoices);
-                      alert(isRtl ? "تم تحديث بطاقة الدفع بنجاح!" : "Payment card tokens updated successfully!");
+                      showToast(
+                        isRtl
+                          ? 'تم حفظ آخر 4 أرقام محلياً للمحاكاة فقط — لا توجد بوابة دفع فعلية مفعّلة.'
+                          : 'Card suffix saved locally for simulation only — no live payment gateway is active.',
+                        'info'
+                      );
                       setCheckoutCard({ number: '', name: '', expiry: '', cvc: '' });
                     }} 
                     className="space-y-4"
@@ -1512,12 +1524,12 @@ export default function Membership() {
                   </div>
                   <div className="space-y-2">
                     <h4 className="text-base font-black text-slate-900 dark:text-white">
-                      {isRtl ? "مبروك! تم ترقية اشتراكك وتنشيط حسابك بنجاح" : "Checkout Authorization Succeeded!"}
+                      {isRtl ? "تمت المحاكاة التجريبية للترقية محلياً" : "Demo Upgrade Simulation Completed"}
                     </h4>
                     <p className="text-xs text-slate-400 leading-relaxed font-semibold">
-                      {isRtl 
-                        ? "أصبح بإمكانك الآن الاستمتاع بكامل الموارد وتحميل الملفات الفنية واستخدام بوابة المستشار بالذكاء الاصطناعي بلا قيود."
-                        : "Your plan variables have been synchronized. Access rights across the workspace are unlocked."}
+                      {isRtl
+                        ? "هذه محاكاة محلية داخل المتصفح فقط. لم يتم خصم أي أموال أو تفعيل اشتراك فعلي على خادم."
+                        : "This is a local browser simulation only. No money was charged and no live subscription was activated on a server."}
                     </p>
                   </div>
 
@@ -1622,7 +1634,12 @@ export default function Membership() {
               <div className="flex gap-3">
                 <button
                   onClick={() => {
-                    alert(isRtl ? "جاري تحويل الفاتورة لـ PDF وتحميلها..." : "Generating Receipt PDF stream...");
+                    showToast(
+                      isRtl
+                        ? 'هذه فاتورة معاينة تجريبية — يمكنك استخدام طباعة المتصفح (Ctrl+P) ثم «حفظ كـ PDF».'
+                        : 'This is a demo receipt preview — use browser Print (Ctrl+P) and select Save as PDF.',
+                      'info'
+                    );
                   }}
                   className="flex-1 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black cursor-pointer border-none flex items-center justify-center gap-2"
                 >

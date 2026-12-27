@@ -35,14 +35,28 @@ import {
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useEffect } from 'react';
+import { useToast } from '../components/ToastProvider';
+import DynamicGallery from '../components/DynamicGallery';
 
 export default function ConstructionAccounting() {
+  const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState('intro');
   const [selectedReport, setSelectedReport] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [dateRange, setDateRange] = useState({ from: '2026-03-01', to: '2026-04-06' });
   const [filterType, setFilterType] = useState('all');
   const [reportRows, setReportRows] = useState<any[]>([]);
+
+  const openConstructionWhatsApp = (serviceName: string) => {
+    const message = `مرحباً إيليجا للخدمات المالية والمحاسبية، أرغب في طلب استشارة بخصوص: ${serviceName}.`;
+    const url = `https://wa.me/201208538580?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    showToast(
+      'تم فتح محادثة واتساب برسالة جاهزة — يرجى الضغط على «إرسال» داخل التطبيق لإكمال طلب الاستشارة.',
+      'info',
+      5500
+    );
+  };
 
   // Initialize report rows when a report is selected
   useEffect(() => {
@@ -126,10 +140,10 @@ export default function ConstructionAccounting() {
               <HardHat className="w-4 h-4" />
               <span>دليل المحاسب في شركات المقاولات</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
+            <h1 className="text-[1.7rem] sm:text-[2rem] md:text-[2.45rem] font-extrabold leading-tight">
               محاسبة المقاولات <span style={{ color: goldColor }}>والتطوير العقاري</span>
             </h1>
-            <p className="text-xl text-gray-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
               شرح شامل واحترافي للدورة المحاسبية في شركات المقاولات، من فتح حساب المشروع وحتى الإقفال الختامي، مع أدوات وحاسبات تفاعلية.
             </p>
           </motion.div>
@@ -137,9 +151,9 @@ export default function ConstructionAccounting() {
       </section>
 
       {/* Navigation Tabs */}
-      <div className="sticky top-20 z-40 bg-white border-b border-gray-100 shadow-sm overflow-x-auto">
+      <div className="sticky top-16 z-30 bg-white dark:bg-[#0D1B36] border-b border-gray-100 dark:border-[#1E2F52] shadow-sm overflow-x-auto">
         <div className="container mx-auto px-4">
-          <div className="flex gap-8 py-4 whitespace-nowrap">
+          <div className="flex gap-5 sm:gap-8 py-3.5 whitespace-nowrap">
             {[
               { id: 'intro', label: 'المقدمة والخصائص', icon: <Building2 className="w-4 h-4" /> },
               { id: 'cycle', label: 'الدورة المحاسبية', icon: <RefreshCw className="w-4 h-4" /> },
@@ -207,6 +221,10 @@ export default function ConstructionAccounting() {
                   ))}
                 </div>
               </div>
+            </div>
+
+            <div className="pt-2">
+              <DynamicGallery tag="construction-accounting" />
             </div>
           </motion.div>
         )}
@@ -650,7 +668,14 @@ export default function ConstructionAccounting() {
                   <div className="text-accent mb-4">{ex.icon}</div>
                   <h3 className="text-xl font-bold text-primary mb-2">{ex.title}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed mb-4">{ex.desc}</p>
-                  <button className="text-accent text-sm font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab('cycle');
+                      window.scrollTo({ top: 320, behavior: 'smooth' });
+                    }}
+                    className="text-[#9F7A32] dark:text-[#DFB86B] text-sm font-bold flex items-center gap-2 hover:gap-3 transition-all cursor-pointer"
+                  >
                     عرض الدورة المحاسبية الكاملة لهذا المشروع
                     <ArrowLeft className="w-4 h-4" />
                   </button>
@@ -895,10 +920,18 @@ export default function ConstructionAccounting() {
               نحن متخصصون في تصميم النظم المحاسبية لشركات المقاولات وإدارة المستخلصات والضرائب باحترافية تضمن لك الرقابة الكاملة.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-[#C69C4D] hover:bg-[#DFB86B] text-[#0B1B3B] px-9 py-3.5 rounded-xl font-bold text-base transition-colors shadow-xl cursor-pointer">
+              <button
+                type="button"
+                onClick={() => openConstructionWhatsApp('محاسبة المقاولات والتطوير العقاري - استشارة مجانية')}
+                className="bg-[#C69C4D] hover:bg-[#DFB86B] text-[#0B1B3B] px-9 py-3.5 rounded-xl font-bold text-base transition-colors shadow-xl cursor-pointer"
+              >
                 اطلب استشارة مجانية
               </button>
-              <button className="bg-white/10 text-white border border-white/25 px-9 py-3.5 rounded-xl font-bold text-base hover:bg-white/20 transition-colors cursor-pointer">
+              <button
+                type="button"
+                onClick={() => openConstructionWhatsApp('محاسبة المقاولات والتطوير العقاري - تواصل مباشر عبر واتساب')}
+                className="bg-white/10 text-white border border-white/25 px-9 py-3.5 rounded-xl font-bold text-base hover:bg-white/20 transition-colors cursor-pointer"
+              >
                 تواصل معنا واتساب
               </button>
             </div>

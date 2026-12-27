@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
 import { 
   Hospital, 
   Stethoscope, 
@@ -35,11 +37,13 @@ import {
   Filter,
   Plus,
   Trash2,
-  Scale
+  Scale,
+  Loader2,
+  ImageOff
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import DynamicGallery from '../components/DynamicGallery';
-import { getDirectDriveUrl } from '../services/driveService';
+import { useToast } from '../components/ToastProvider';
 
 export default function HospitalAccounting() {
   const { t, i18n } = useTranslation();
@@ -50,6 +54,143 @@ export default function HospitalAccounting() {
   const [dateRange, setDateRange] = useState({ from: '2026-03-01', to: '2026-04-06' });
   const [filterType, setFilterType] = useState('all'); // for P&L report
   const [reportRows, setReportRows] = useState<any[]>([]);
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [mapImgFailed, setMapImgFailed] = useState(false);
+  const reportRef = useRef<HTMLDivElement>(null);
+  const { showToast } = useToast();
+
+  const openHospitalWhatsApp = (serviceLabel: string) => {
+    const message = isRtl
+      ? `مرحباً إيليجا للخدمات المالية والمحاسبية، أرغب في طلب استشارة بخصوص: ${serviceLabel}.`
+      : `Hello Elijah Financial & Accounting Services, I would like to request a consultation regarding: ${serviceLabel}.`;
+    const url = `https://wa.me/201208538580?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    showToast(
+      isRtl
+        ? 'تم فتح محادثة واتساب برسالة جاهزة — يرجى الضغط على «إرسال» داخل التطبيق لإكمال طلبك.'
+        : 'WhatsApp opened with a draft message — please press Send inside WhatsApp to complete your request.',
+      'info',
+      5500
+    );
+  };
+
+  const handleExportPdf = async () => {
+    if (!reportRef.current) {
+      showToast(
+        isRtl ? 'يرجى اختيار تقرير أولاً قبل التصدير.' : 'Please select a report before exporting.',
+        'warning'
+      );
+      return;
+    }
+    if (reportRows.length === 0) {
+      showToast(
+        isRtl
+          ? 'لا توجد بيانات في التقرير الحالي لتصديرها إلى PDF.'
+          : 'There are no rows in the current report to export.',
+        'warning'
+      );
+      return;
+    }
+
+    setIsExportingPdf(true);
+    showToast(
+      isRtl ? 'جاري إنشاء ملف PDF بالتنسيق العربي...' : 'Generating PDF report...',
+      'info',
+      3000
+    );
+
+    try {
+      const target = reportRef.current;
+      const canvas = await html2canvas(target, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        ignoreElements: (el) => el.classList?.contains('print:hidden') ?? false,
+        onclone: (clonedDoc) => {
+          clonedDoc.documentElement.classList.remove('dark');
+          clonedDoc.documentElement.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+          const clonedRoot = clonedDoc.querySelector('[data-pdf-report="hospital"]') as HTMLElement | null;
+          if (clonedRoot) {
+            clonedRoot.style.backgroundColor = '#ffffff';
+            clonedRoot.style.color = '#0b1b3b';
+            clonedRoot.style.width = '1024px';
+          }
+        },
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 8;
+      const usableWidth = pageWidth - margin * 2;
+      const imgHeight = (canvas.height * usableWidth) / canvas.width;
+
+      let heightLeft = imgHeight;
+      let position = margin;
+
+      pdf.addImage(imgData, 'PNG', margin, position, usableWidth, imgHeight, undefined, 'FAST');
+      heightLeft -= pageHeight - margin * 2;
+
+      while (heightLeft > 0) {
+        pdf.addPage();
+        position = margin - (imgHeight - heightLeft);
+        pdf.addImage(imgData, 'PNG', margin, position, usableWidth, imgHeight, undefined, 'FAST');
+        heightLeft -= pageHeight - margin * 2;
+      }
+
+      const fileName = `elijah-hospital-${selectedReport || 'report'}-${new Date().toISOString().slice(0, 10)}.pdf`;
+      pdf.save(fileName);
+
+      showToast(
+        isRtl ? `تم تنزيل ملف PDF بنجاح (${fileName}).` : `PDF downloaded successfully (${fileName}).`,
+        'success'
+      );
+    } catch (err) {
+      console.error('PDF export error:', err);
+      showToast(
+        isRtl
+          ? 'تعذر إنشاء ملف PDF تلقائياً. يمكنك استخدام زر «طباعة» ثم اختيار حفظ بصيغة PDF.'
+          : 'Could not generate PDF automatically. Please use Print and choose Save as PDF.',
+        'error',
+        6000
+      );
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
+  const handleExportCsv = () => {
+    if (reportRows.length === 0) {
+      showToast(
+        isRtl ? 'لا توجد صفوف بيانات لتصديرها.' : 'No report rows available to export.',
+        'warning'
+      );
+      return;
+    }
+    const headers = Object.keys(reportRows[0]);
+    const escapeCell = (val: unknown) => {
+      const str = String(val ?? '');
+      return `"${str.replace(/"/g, '""')}"`;
+    };
+    const csvRows = [
+      headers.map(escapeCell).join(','),
+      ...reportRows.map((row) => headers.map((h) => escapeCell(row[h])).join(',')),
+    ];
+    const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `elijah-hospital-${selectedReport || 'report'}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast(
+      isRtl ? 'تم تصدير بيانات التقرير الحالية بصيغة CSV/Excel.' : 'Current report rows exported as CSV.',
+      'success'
+    );
+  };
 
   // Initialize report rows when a report is selected
   useEffect(() => {
@@ -179,13 +320,13 @@ export default function HospitalAccounting() {
               <Activity className="w-4 h-4" />
               <span>{t('hospital_page.guide_title')}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
+            <h1 className="text-[1.7rem] sm:text-[2rem] md:text-[2.45rem] font-extrabold leading-tight">
               {t('hospital_page.hero_title').split('<span class="text-emerald-500">').map((part, i) => {
                 if (part.includes('</span>')) {
                   const [accentText, normalText] = part.split('</span>');
                   return (
                     <React.Fragment key={i}>
-                      <span className="text-emerald-500">{accentText}</span>
+                      <span className="text-emerald-400">{accentText}</span>
                       {normalText}
                     </React.Fragment>
                   );
@@ -193,7 +334,7 @@ export default function HospitalAccounting() {
                 return part;
               })}
             </h1>
-            <p className="text-xl text-gray-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed">
               {t('hospital_page.hero_subtitle')}
             </p>
           </motion.div>
@@ -201,9 +342,9 @@ export default function HospitalAccounting() {
       </section>
 
       {/* Navigation Tabs */}
-      <div className="sticky top-20 z-40 bg-white border-b border-gray-100 shadow-sm overflow-x-auto">
+      <div className="sticky top-16 z-30 bg-white dark:bg-[#0D1B36] border-b border-gray-100 dark:border-[#1E2F52] shadow-sm overflow-x-auto">
         <div className="container mx-auto px-4">
-          <div className="flex gap-8 py-4 whitespace-nowrap">
+          <div className="flex gap-5 sm:gap-8 py-3.5 whitespace-nowrap">
             {[
               { id: 'intro', label: t('hospital_page.tabs.intro'), icon: <Hospital className="w-4 h-4" /> },
               { id: 'revenue-expense', label: t('hospital_page.tabs.revenue_expense'), icon: <DollarSign className="w-4 h-4" /> },
@@ -271,14 +412,29 @@ export default function HospitalAccounting() {
             <div className="bg-white p-8 md:p-12 rounded-[3rem] border border-gray-100 shadow-sm space-y-12 text-center">
               <div>
                 <h3 className="text-2xl font-bold text-primary mb-8">{isRtl ? 'خريطة مفاهيم المحاسبة الطبية' : 'Medical Accounting Concept Map'}</h3>
-                <div className="max-w-4xl mx-auto rounded-[2rem] overflow-hidden border border-gray-100 shadow-xl">
-                  <img 
-                    src={getDirectDriveUrl('1GNQ2fSrGYEDrLYUheMpPcJ14jjpjSqF1')} 
-                    alt={isRtl ? "خريطة المفاهيم التفصيلية لمحاسبة المستشفيات والمراكز الطبية والوحدات العلاجية" : "Detailed concept mind map for Hospital and Medical Unit Accounting"} 
-                    className="w-full h-auto hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                  />
+                <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-gray-100 dark:border-[#1E2F52] shadow-xl bg-[#0B1B3B]">
+                  {!mapImgFailed ? (
+                    <img 
+                      src="https://drive.google.com/uc?export=view&id=1GNQ2fSrGYEDrLYUheMpPcJ14jjpjSqF1"
+                      alt={isRtl ? "خريطة المفاهيم التفصيلية لمحاسبة المستشفيات والمراكز الطبية والوحدات العلاجية" : "Detailed concept mind map for Hospital and Medical Unit Accounting"} 
+                      className="w-full h-auto hover:scale-[1.02] transition-transform duration-500"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      onError={() => setMapImgFailed(true)}
+                    />
+                  ) : (
+                    <div className="aspect-[16/9] w-full flex flex-col items-center justify-center p-8 text-center text-slate-200 gap-3">
+                      <ImageOff className="w-10 h-10 text-[#DFB86B]" />
+                      <p className="text-sm font-bold text-[#DFB86B]">
+                        {isRtl ? 'خريطة مفاهيم المحاسبة الطبية' : 'Medical Accounting Concept Map'}
+                      </p>
+                      <p className="text-xs text-slate-300 max-w-md">
+                        {isRtl
+                          ? 'تعذر تحميل الخريطة الخارجية حالياً. يمكنك استعراض الدليل المصور أدناه.'
+                          : 'The external concept map could not be loaded right now. Please view the visual guide below.'}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -728,17 +884,17 @@ export default function HospitalAccounting() {
                         className="pr-9 pl-4 py-2 bg-white rounded-xl border border-gray-200 text-xs outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
                       />
                     </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <button 
                           onClick={addRow}
-                          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-all text-xs font-bold print:hidden"
+                          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-all text-xs font-bold print:hidden cursor-pointer"
                         >
                           <Plus className="w-4 h-4" />
                           إضافة سطر
                         </button>
                         <button 
                           onClick={() => setReportRows([])}
-                          className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 border border-red-100 rounded-xl hover:bg-red-100 transition-all text-xs font-bold print:hidden"
+                          className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 border border-red-100 rounded-xl hover:bg-red-100 transition-all text-xs font-bold print:hidden cursor-pointer"
                           title="مسح كافة البيانات"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -746,50 +902,49 @@ export default function HospitalAccounting() {
                         </button>
                         <button 
                           onClick={() => window.print()}
-                          className="p-2 bg-white border border-gray-200 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition-all print:hidden" 
+                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-200 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition-all print:hidden text-xs font-bold cursor-pointer" 
                           title="طباعة"
                         >
                           <Printer className="w-4 h-4" />
+                          <span className="hidden sm:inline">طباعة</span>
                         </button>
-                      <button 
-                        onClick={() => alert('جاري تجهيز ملف PDF للتحميل...')}
-                        className="p-2 bg-white border border-gray-200 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition-all print:hidden" 
-                        title="تصدير PDF"
-                      >
-                        <FileText className="w-4 h-4" />
-                      </button>
-                      <button 
-                        onClick={() => {
-                          const csvContent = "data:text/csv;charset=utf-8," + "ID,Category,Detail,Value,Status\n" + 
-                            "1,Revenue,Clinics,15000,Success\n2,Expense,Salaries,8000,Paid";
-                          const encodedUri = encodeURI(csvContent);
-                          const link = document.createElement("a");
-                          link.setAttribute("href", encodedUri);
-                          link.setAttribute("download", "report.csv");
-                          document.body.appendChild(link);
-                          link.click();
-                        }}
-                        className="p-2 bg-white border border-gray-200 rounded-xl hover:bg-green-50 hover:text-green-600 transition-all print:hidden" 
-                        title="تصدير Excel"
-                      >
-                        <FileSpreadsheet className="w-4 h-4" />
-                      </button>
+                        <button 
+                          onClick={handleExportPdf}
+                          disabled={isExportingPdf}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#0B1B3B] text-white border border-[#C69C4D]/40 rounded-xl hover:bg-[#132A54] transition-all print:hidden text-xs font-bold disabled:opacity-60 cursor-pointer" 
+                          title="تصدير PDF"
+                        >
+                          {isExportingPdf ? <Loader2 className="w-4 h-4 animate-spin text-[#DFB86B]" /> : <FileText className="w-4 h-4 text-[#DFB86B]" />}
+                          <span>{isExportingPdf ? 'جاري التصدير...' : 'PDF'}</span>
+                        </button>
+                        <button 
+                          onClick={handleExportCsv}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-200 rounded-xl hover:bg-green-50 hover:text-green-600 transition-all print:hidden text-xs font-bold cursor-pointer" 
+                          title="تصدير Excel (CSV)"
+                        >
+                          <FileSpreadsheet className="w-4 h-4" />
+                          <span className="hidden sm:inline">Excel</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
 
                 {/* Printable Report Content */}
-                <div className="bg-white border border-gray-200 rounded-[2rem] shadow-sm overflow-hidden print:border-none print:shadow-none">
+                <div
+                  ref={reportRef}
+                  data-pdf-report="hospital"
+                  className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden print:border-none print:shadow-none"
+                >
                   {/* Report Header for Print */}
-                  <div className="p-8 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
-                    <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white font-bold text-2xl">E</div>
+                  <div className="p-4 sm:p-8 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gray-50/50">
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 bg-primary rounded-2xl flex items-center justify-center text-white font-bold text-xl sm:text-2xl shrink-0">E</div>
                       <div>
-                        <h1 className="text-2xl font-bold text-primary">إيليجا للخدمات المالية</h1>
+                        <h1 className="text-xl sm:text-2xl font-bold text-primary">إيليجا للخدمات المالية</h1>
                         <p className="text-xs text-gray-500">قسم المحاسبة الطبية والمستشفيات</p>
                       </div>
                     </div>
-                    <div className="text-left">
+                    <div className="text-right sm:text-left">
                       <h3 className="font-bold text-primary">تقرير رسمي</h3>
                       <p className="text-xs text-gray-500">محاسب / روبير رافت</p>
                       <p className="text-xs text-gray-500">تاريخ الطباعة: {new Date().toLocaleString('ar-EG')}</p>
@@ -797,7 +952,7 @@ export default function HospitalAccounting() {
                   </div>
 
                   {/* Report Table */}
-                  <div className="p-8 overflow-x-auto">
+                  <div className="p-4 sm:p-8 overflow-x-auto">
                     {selectedReport === 'p-and-l' && (() => {
                       const totals = calculateTotal() as { income: number, expenses: number, net: number };
                       return (
@@ -1145,17 +1300,25 @@ export default function HospitalAccounting() {
         </div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="max-w-3xl mx-auto space-y-10">
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">
               هل تدير منشأة طبية وتريد <span style={{ color: calmGreen }}>نظاماً محاسبياً دقيقاً؟</span>
             </h2>
-            <p className="text-white/80 text-xl">
+            <p className="text-slate-200 text-base md:text-lg leading-relaxed">
               نحن نساعدك في بناء نظام مالي متكامل يغطي الإيرادات، المصروفات، المخزون، وشركات التأمين باحترافية تامة.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-emerald-600 text-white px-12 py-5 rounded-full font-bold text-xl hover:bg-emerald-700 transition-all shadow-2xl">
+            <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
+              <button
+                type="button"
+                onClick={() => openHospitalWhatsApp('محاسبة المستشفيات والمنشآت الطبية - استشارة مالية طبية')}
+                className="bg-[#C69C4D] hover:bg-[#DFB86B] text-[#0B1B3B] px-9 py-3.5 rounded-xl font-bold text-base transition-colors shadow-xl cursor-pointer"
+              >
                 اطلب استشارة مالية طبية
               </button>
-              <button className="bg-white/10 text-white border border-white/20 px-12 py-5 rounded-full font-bold text-xl hover:bg-white/20 transition-all">
+              <button
+                type="button"
+                onClick={() => openHospitalWhatsApp('محاسبة المستشفيات والمنشآت الطبية - تواصل مباشر عبر واتساب')}
+                className="bg-white/10 text-white border border-white/25 px-9 py-3.5 rounded-xl font-bold text-base hover:bg-white/20 transition-colors cursor-pointer"
+              >
                 تواصل معنا واتساب
               </button>
             </div>

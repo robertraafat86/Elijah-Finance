@@ -34,6 +34,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { useToast } from '../components/ToastProvider';
 
 // Core interfaces
 interface Answer {
@@ -185,6 +186,7 @@ If Internal Audit reports functionally to the CFO, their independence is severel
 export default function Forum() {
   const { i18n, t } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const { showToast } = useToast();
 
   // State Management
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -440,7 +442,10 @@ export default function Forum() {
       setIsModeratorMode(true);
       setShowCodeInput(false);
     } else {
-      alert(isRtl ? 'الكود غير صحيح! جرب الكود الاحتياطي: 123' : 'Incorrect Code! Try the mock code: 123');
+      showToast(
+        isRtl ? 'الكود غير صحيح! جرب الكود التجريبي: 123' : 'Incorrect code! Try the demo code: 123',
+        'error'
+      );
     }
   };
 

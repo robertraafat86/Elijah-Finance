@@ -30,6 +30,25 @@ import {
   X
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { SECTOR_IMAGES } from '../services/driveService';
+import { useToast } from '../components/ToastProvider';
+
+// Helpers for future real educational video integration (direct MP4/WebM or YouTube/Vimeo)
+function isSampleOrEmptyVideoUrl(url?: string): boolean {
+  if (!url || !url.trim()) return true;
+  const normalized = url.toLowerCase();
+  return normalized.includes('w3schools.com') || normalized.includes('mov_bbb');
+}
+
+function getEmbedVideoUrl(url?: string): string | null {
+  if (isSampleOrEmptyVideoUrl(url)) return null;
+  const trimmed = url!.trim();
+  const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{6,})/);
+  if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+  const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`;
+  return null;
+}
 
 // Types for the Academy
 interface Lesson {
@@ -38,7 +57,8 @@ interface Lesson {
   titleEn: string;
   durationAr: string;
   durationEn: string;
-  videoUrl: string; // Sample video URL or embed
+  videoUrl?: string; // Add a real MP4/WebM, YouTube, or Vimeo URL when ready
+  videoStatus?: 'ready' | 'coming_soon';
   descriptionAr: string;
   descriptionEn: string;
 }
@@ -85,7 +105,7 @@ const INITIAL_COURSES: Course[] = [
     hours: 15,
     levelAr: "متقدم",
     levelEn: "Advanced",
-    imageUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
+    imageUrl: SECTOR_IMAGES.financialStatementsReview,
     lessons: [
       {
         id: 'ifrs-l1',
@@ -93,7 +113,8 @@ const INITIAL_COURSES: Course[] = [
         titleEn: "Introduction to the IFRS Framework",
         durationAr: "15 دقيقة",
         durationEn: "15 mins",
-        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        videoUrl: "",
+        videoStatus: 'coming_soon',
         descriptionAr: "شرح الهيكل العام للمنظومة وأهمية الفهم المفاهيمي للمصطلحات والمحاور المحاسبية.",
         descriptionEn: "Exploring the overarching standard bodies and the key qualitative characteristics of financial reporting."
       },
@@ -103,7 +124,8 @@ const INITIAL_COURSES: Course[] = [
         titleEn: "IAS 16: Property, Plant & Equipment",
         durationAr: "25 دقيقة",
         durationEn: "25 mins",
-        videoUrl: "https://www.w3schools.com/html/movie.mp4",
+        videoUrl: "",
+        videoStatus: 'coming_soon',
         descriptionAr: "الاعتراف بالأصل الرأسمالي، طريقة قياس القيمة التاريخية وإهلاك الأصول ونماذج إعادة التقييم.",
         descriptionEn: "Initial and subsequent recognition of long-term assets, depreciation formulations, and asset revaluation structures."
       },
@@ -113,7 +135,8 @@ const INITIAL_COURSES: Course[] = [
         titleEn: "IFRS 15: Revenue from Contracts with Customers",
         durationAr: "30 دقيقة",
         durationEn: "30 mins",
-        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        videoUrl: "",
+        videoStatus: 'coming_soon',
         descriptionAr: "الخطوات الخمس للاعتراف بالإيراد، مع دراسة حالات عملية للمقاولات والتجارة الإلكترونية.",
         descriptionEn: "The 5-step model for revenue recognition under multiple transaction pricing models."
       }
@@ -153,7 +176,7 @@ const INITIAL_COURSES: Course[] = [
     hours: 12,
     levelAr: "متوسط إلى متقدم",
     levelEn: "Intermediate to Advanced",
-    imageUrl: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=600&q=80",
+    imageUrl: SECTOR_IMAGES.digitalAccountingSystems,
     lessons: [
       {
         id: 'vba-l1',
@@ -161,7 +184,8 @@ const INITIAL_COURSES: Course[] = [
         titleEn: "Enabling Developer Tab & Exploring the VBA Editor",
         durationAr: "12 دقيقة",
         durationEn: "12 mins",
-        videoUrl: "https://www.w3schools.com/html/movie.mp4",
+        videoUrl: "",
+        videoStatus: 'coming_soon',
         descriptionAr: "كتابة أول كود برمجي بسيط والتعرف على النوافذ والـ Modules في المحرر.",
         descriptionEn: "Opening the VBA environment, configuring safe settings, and creating modular subroutines."
       },
@@ -171,7 +195,8 @@ const INITIAL_COURSES: Course[] = [
         titleEn: "Automating Journal Posting using For-Next Loops",
         durationAr: "28 دقيقة",
         durationEn: "28 mins",
-        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        videoUrl: "",
+        videoStatus: 'coming_soon',
         descriptionAr: "كيفية تصفح الخلايا وتحديد الصفوف الفارغة لترحيل البيانات آلياً دون أخطاء يدوية.",
         descriptionEn: "Writing algorithms to search rows and transfer ledger items with dynamic criteria checking."
       }
@@ -201,7 +226,7 @@ const INITIAL_COURSES: Course[] = [
     hours: 18,
     levelAr: "متقدم",
     levelEn: "Advanced",
-    imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    imageUrl: SECTOR_IMAGES.taxFinancialAnalysis,
     lessons: [
       {
         id: 'pbi-l1',
@@ -209,7 +234,8 @@ const INITIAL_COURSES: Course[] = [
         titleEn: "Connecting and Transforming Financial Data Sources",
         durationAr: "18 دقيقة",
         durationEn: "18 mins",
-        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        videoUrl: "",
+        videoStatus: 'coming_soon',
         descriptionAr: "الربط مع ملفات الإكسل ونمذجة الحسابات وتنظيف البيانات باستخدام Power Query.",
         descriptionEn: "Connecting Excel registers to Power BI and restructuring raw account entries via Power Query."
       },
@@ -219,7 +245,8 @@ const INITIAL_COURSES: Course[] = [
         titleEn: "Formulating DAX Measures for Liquidity & Margin Calculations",
         durationAr: "22 دقيقة",
         durationEn: "22 mins",
-        videoUrl: "https://www.w3schools.com/html/movie.mp4",
+        videoUrl: "",
+        videoStatus: 'coming_soon',
         descriptionAr: "صياغة معايير الأرباح والخسائر ونسب السيولة السريعة للمقارنات السنوية.",
         descriptionEn: "Leveraging DAX functions for Year-over-Year calculations and operating margin indexes."
       }
@@ -242,12 +269,31 @@ const INITIAL_COURSES: Course[] = [
 export default function ElijahAcademy() {
   const { i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const { showToast } = useToast();
 
-  // 1. Core State
+  // 1. Core State (sanitize any previously cached demo video URLs)
   const [courses, setCourses] = useState<Course[]>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('elijah_academy_courses');
-      return saved ? JSON.parse(saved) : INITIAL_COURSES;
+      if (saved) {
+        try {
+          const parsed: Course[] = JSON.parse(saved);
+          return parsed.map((course) => {
+            const initialMatch = INITIAL_COURSES.find((ic) => ic.id === course.id);
+            return {
+              ...course,
+              imageUrl: initialMatch ? initialMatch.imageUrl : course.imageUrl,
+              lessons: course.lessons.map((lesson) =>
+                isSampleOrEmptyVideoUrl(lesson.videoUrl)
+                  ? { ...lesson, videoUrl: '', videoStatus: 'coming_soon' as const }
+                  : { ...lesson, videoStatus: 'ready' as const }
+              ),
+            };
+          });
+        } catch {
+          return INITIAL_COURSES;
+        }
+      }
     }
     return INITIAL_COURSES;
   });
@@ -296,7 +342,8 @@ export default function ElijahAcademy() {
   const [newCourseHours, setNewCourseHours] = useState(10);
   const [newCourseLevelAr, setNewCourseLevelAr] = useState('مبتدئ');
   const [newCourseLevelEn, setNewCourseLevelEn] = useState('Beginner');
-  const [newCourseImage, setNewCourseImage] = useState('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80');
+  const [newCourseImage, setNewCourseImage] = useState(SECTOR_IMAGES.accountingCycleDesk);
+  const [newCourseVideoUrl, setNewCourseVideoUrl] = useState('');
 
   // Sync to local storage
   useEffect(() => {
@@ -429,7 +476,8 @@ export default function ElijahAcademy() {
           titleEn: "Introduction & Lecture Outlines",
           durationAr: "10 دقائق",
           durationEn: "10 mins",
-          videoUrl: "https://www.w3schools.com/html/movie.mp4",
+          videoUrl: isSampleOrEmptyVideoUrl(newCourseVideoUrl) ? '' : newCourseVideoUrl.trim(),
+          videoStatus: isSampleOrEmptyVideoUrl(newCourseVideoUrl) ? 'coming_soon' : 'ready',
           descriptionAr: "أول محاضرة تعريفية بتبويب الكورس ومقومات النجاح المهني.",
           descriptionEn: "Getting started with core definitions, resources, and materials."
         }
@@ -456,7 +504,14 @@ export default function ElijahAcademy() {
     setNewCourseDescAr('');
     setNewCourseDescEn('');
     setNewCourseHours(10);
+    setNewCourseVideoUrl('');
     
+    showToast(
+      isRtl
+        ? 'تمت إضافة المسار التعليمي محلياً في المتصفح.'
+        : 'Course added locally in your browser.',
+      'info'
+    );
     // Set notification / tab shift
     setActiveTab('courses-catalog');
   };
@@ -778,74 +833,118 @@ export default function ElijahAcademy() {
                       </div>
                     ) : (
                       <>
-                        {/* Video Player Box */}
-                        <div className="relative aspect-video rounded-[1.5rem] overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center shadow-inner group">
-                          {isVideoPlaying ? (
-                            <video
-                              src={selectedCourse.lessons[activeLessonIndex]?.videoUrl}
-                              className="w-full h-full object-cover"
-                              controls
-                              autoPlay
-                              ref={(el) => { if (el) { el.playbackRate = videoSpeed; } }}
-                            />
-                          ) : (
-                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
-                              <img 
-                                src={selectedCourse.imageUrl} 
-                                alt="" 
-                                className="absolute inset-0 w-full h-full object-cover opacity-30 select-none blur-xs"
-                                referrerPolicy="no-referrer"
-                              />
-                              <div className="absolute inset-0 bg-slate-950/60 z-10" />
-                              
-                              <button
-                                onClick={() => setIsVideoPlaying(true)}
-                                className="z-20 p-5 rounded-full bg-pink-600 text-white hover:bg-pink-500 transition-all hover:scale-110 cursor-pointer border-none shadow-xl shadow-pink-600/30 flex items-center justify-center"
-                              >
-                                <Play className="w-8 h-8 fill-white translate-x-0.5" />
-                              </button>
-                              
-                              <div className="z-20 space-y-1">
-                                <h4 className="text-white text-md font-black">
-                                  {isRtl ? "ابدأ تشغيل المحاضرة المصورة" : "Start Watching Lecture Video"}
-                                </h4>
-                                <p className="text-slate-400 text-xs font-semibold">
-                                  {isRtl ? "اضغط على زر التشغيل للبدء فوراً بدقة عالية" : "Press the button to play the masterclass video."}
-                                </p>
+                        {/* Video Player / Content in Preparation Box */}
+                        {(() => {
+                          const currentLesson = selectedCourse.lessons[activeLessonIndex];
+                          const hasRealVideo = !isSampleOrEmptyVideoUrl(currentLesson?.videoUrl);
+                          const embedUrl = hasRealVideo ? getEmbedVideoUrl(currentLesson?.videoUrl) : null;
+
+                          return (
+                            <>
+                              <div className="relative aspect-video rounded-[1.5rem] overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center shadow-inner group">
+                                {hasRealVideo && isVideoPlaying ? (
+                                  embedUrl ? (
+                                    <iframe
+                                      src={embedUrl}
+                                      title={isRtl ? currentLesson?.titleAr : currentLesson?.titleEn}
+                                      className="w-full h-full border-0"
+                                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                      allowFullScreen
+                                    />
+                                  ) : (
+                                    <video
+                                      src={currentLesson?.videoUrl}
+                                      className="w-full h-full object-cover"
+                                      controls
+                                      autoPlay
+                                      ref={(el) => { if (el) { el.playbackRate = videoSpeed; } }}
+                                    />
+                                  )
+                                ) : (
+                                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-4">
+                                    <img
+                                      src={selectedCourse.imageUrl || SECTOR_IMAGES.accountingCycleDesk}
+                                      alt={isRtl ? selectedCourse.titleAr : selectedCourse.titleEn}
+                                      className="absolute inset-0 w-full h-full object-cover opacity-40 select-none"
+                                      onError={(e) => {
+                                        e.currentTarget.src = SECTOR_IMAGES.accountingCycleDesk;
+                                      }}
+                                    />
+                                    <div className="absolute inset-0 bg-[#0B1B3B]/65 z-10" />
+
+                                    {hasRealVideo ? (
+                                      <>
+                                        <button
+                                          type="button"
+                                          onClick={() => setIsVideoPlaying(true)}
+                                          className="z-20 p-5 rounded-full bg-pink-600 text-white hover:bg-pink-500 transition-all hover:scale-110 cursor-pointer border-none shadow-xl shadow-pink-600/30 flex items-center justify-center"
+                                        >
+                                          <Play className="w-8 h-8 fill-white translate-x-0.5" />
+                                        </button>
+                                        <div className="z-20 space-y-1">
+                                          <h4 className="text-white text-md font-black">
+                                            {isRtl ? "ابدأ تشغيل المحاضرة المصورة" : "Start Watching Lecture Video"}
+                                          </h4>
+                                          <p className="text-slate-300 text-xs font-semibold">
+                                            {isRtl ? "اضغط على زر التشغيل لبدء المحاضرة" : "Press the button to play the lecture video."}
+                                          </p>
+                                        </div>
+                                      </>
+                                    ) : (
+                                      <div className="z-20 max-w-md space-y-3">
+                                        <div className="w-14 h-14 mx-auto rounded-2xl bg-[#C69C4D]/20 border border-[#C69C4D]/50 text-[#DFB86B] flex items-center justify-center">
+                                          <Clock className="w-7 h-7" />
+                                        </div>
+                                        <span className="inline-block px-3.5 py-1 rounded-full bg-[#C69C4D] text-[#0B1B3B] text-xs font-black">
+                                          {isRtl ? "المحتوى قيد التجهيز" : "Content in Preparation"}
+                                        </span>
+                                        <h4 className="text-white text-base md:text-lg font-black">
+                                          {isRtl
+                                            ? "يجري تجهيز الفيديو التعليمي لهذا الدرس"
+                                            : "The Video Lesson Is Currently Being Prepared"}
+                                        </h4>
+                                        <p className="text-slate-200 text-xs leading-relaxed font-medium">
+                                          {isRtl
+                                            ? "لا تتوفر نسخة فيديو تجريبية غير مرتبطة بالمادة. يمكنك قراءة ملخص المحاضرة والاختبار التفاعلي أدناه لحين إضافة الفيديو الرسمي."
+                                            : "Unrelated sample videos have been removed. You can review the lecture overview and interactive quiz below until the official video is published."}
+                                        </p>
+                                      </div>
+                                    )}
+                                  </div>
+                                )}
+
+                                {/* Float speed indicator top corner if playing direct video */}
+                                {hasRealVideo && !embedUrl && isVideoPlaying && (
+                                  <div className="absolute top-4 right-4 z-20 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-black text-white border border-white/10 flex items-center gap-1.5">
+                                    <Volume2 className="w-3 h-3 text-pink-500" />
+                                    <span>{videoSpeed}x</span>
+                                  </div>
+                                )}
                               </div>
-                            </div>
-                          )}
 
-                          {/* Float speed indicator top corner if playing */}
-                          {isVideoPlaying && (
-                            <div className="absolute top-4 right-4 z-20 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-lg text-[10px] font-black text-white border border-white/10 flex items-center gap-1.5">
-                              <Volume2 className="w-3 h-3 text-pink-500" />
-                              <span>{videoSpeed}x</span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Speed controller and quick details row */}
-                        <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-50 dark:bg-slate-950/40 p-4 rounded-2xl border border-slate-100/60 dark:border-slate-800/80">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-slate-400">{isRtl ? "سرعة الفيديو:" : "Playback Speed:"}</span>
-                            <div className="flex bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-lg p-0.5">
-                              {[1, 1.25, 1.5, 2].map(speed => (
-                                <button
-                                  key={speed}
-                                  onClick={() => setVideoSpeed(speed)}
-                                  className={cn(
-                                    "px-2 py-1 rounded text-[10px] font-bold transition-all cursor-pointer border-none",
-                                    videoSpeed === speed 
-                                      ? "bg-pink-600 text-white" 
-                                      : "bg-transparent text-slate-500 hover:text-slate-800"
-                                  )}
-                                >
-                                  {speed}x
-                                </button>
-                              ))}
-                            </div>
-                          </div>
+                              {/* Speed controller and quick details row */}
+                              <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-50 dark:bg-slate-950/40 p-4 rounded-2xl border border-slate-100/60 dark:border-slate-800/80">
+                                <div className={cn("flex items-center gap-2", !hasRealVideo && "opacity-50")}>
+                                  <span className="text-xs font-bold text-slate-400">{isRtl ? "سرعة الفيديو:" : "Playback Speed:"}</span>
+                                  <div className="flex bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-800 rounded-lg p-0.5">
+                                    {[1, 1.25, 1.5, 2].map(speed => (
+                                      <button
+                                        key={speed}
+                                        type="button"
+                                        disabled={!hasRealVideo || Boolean(embedUrl)}
+                                        onClick={() => setVideoSpeed(speed)}
+                                        className={cn(
+                                          "px-2 py-1 rounded text-[10px] font-bold transition-all cursor-pointer border-none disabled:cursor-not-allowed",
+                                          videoSpeed === speed
+                                            ? "bg-pink-600 text-white"
+                                            : "bg-transparent text-slate-500 hover:text-slate-800"
+                                        )}
+                                      >
+                                        {speed}x
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
 
                           <div className="flex items-center gap-3">
                             {/* Checkmark Lesson as completed */}
@@ -886,6 +985,9 @@ export default function ElijahAcademy() {
                               : selectedCourse.lessons[activeLessonIndex]?.descriptionEn}
                           </p>
                         </div>
+                            </>
+                          );
+                        })()}
                       </>
                     )}
 
@@ -1267,9 +1369,9 @@ export default function ElijahAcademy() {
                     {isRtl ? "إضافة مسار تعليمي تفاعلي جديد" : "Deploy New Interactive Course"}
                   </h3>
                   <p className="text-xs text-slate-400 leading-relaxed font-semibold mt-1">
-                    {isRtl 
-                      ? "بإمكانك إضافة كورسات مخصصة ومواد تعليمية، وسنقوم بتوليد الدروس، الفيديو، والاختبارات التفاعلية المصاحبة لها فوراً."
-                      : "Add custom accounting training tracks here. The platform will dynamically compile them to the live syllabus."}
+                    {isRtl
+                      ? "بإمكانك إضافة كورسات مخصصة محلياً مع رابط فيديو تعليمي اختياري (MP4 أو YouTube أو Vimeo). إذا تُرك الرابط فارغاً ستظهر حالة «المحتوى قيد التجهيز»."
+                      : "Add custom training tracks locally with an optional real video URL (MP4, YouTube, or Vimeo). If left empty, the lesson displays 'Content in Preparation'."}
                   </p>
                 </div>
 
@@ -1381,7 +1483,21 @@ export default function ElijahAcademy() {
                       type="text"
                       value={newCourseImage}
                       onChange={(e) => setNewCourseImage(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-400"
+                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-900 dark:text-neutral-100"
+                    />
+                  </div>
+
+                  {/* Optional Real Video URL */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
+                      {isRtl ? "رابط الفيديو التعليمي للدرس الأول (اختياري — YouTube / Vimeo / MP4)" : "Optional Lesson Video URL (YouTube / Vimeo / MP4)"}
+                    </label>
+                    <input
+                      type="url"
+                      value={newCourseVideoUrl}
+                      onChange={(e) => setNewCourseVideoUrl(e.target.value)}
+                      placeholder={isRtl ? "اتركه فارغاً لعرض «المحتوى قيد التجهيز»" : "Leave empty to show 'Content in Preparation'"}
+                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-900 dark:text-neutral-100"
                     />
                   </div>
 

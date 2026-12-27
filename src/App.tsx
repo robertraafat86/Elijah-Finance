@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import InstallPWA from './components/InstallPWA';
 import SEOManager from './components/SEOManager';
 import ErrorBoundary from './components/ErrorBoundary';
+import { ToastProvider } from './components/ToastProvider';
 import { cn } from './lib/utils';
 
 // Lazy-loaded pages for code splitting & faster load times
@@ -129,6 +130,7 @@ export default function App() {
 
   return (
     <Router>
+      <ToastProvider>
       <SEOManager />
       <div className="min-h-screen bg-[#F8F9FB] dark:bg-[#071126] flex flex-col font-sans transition-colors duration-300">
         <ScrollToTop />
@@ -160,7 +162,7 @@ export default function App() {
         {/* Dynamic margin shifted Content Body area */}
         <main 
           className={cn(
-            "flex-grow pt-16 px-0 transition-all duration-300", 
+            "flex-grow pt-16 px-0 transition-all duration-300 elijah-dark-scope", 
             layoutMarginClass
           )}
         >
@@ -240,6 +242,7 @@ export default function App() {
         <WhatsAppButton />
         <InstallPWA />
       </div>
+      </ToastProvider>
     </Router>
   );
 }

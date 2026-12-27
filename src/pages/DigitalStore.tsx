@@ -20,9 +20,14 @@ import {
   Filter,
   ArrowRight,
   ChevronRight,
-  Info
+  Info,
+  Clock,
+  ExternalLink
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { useToast } from '../components/ToastProvider';
+
+const WHATSAPP_NUMBER = '201208538580';
 
 interface Product {
   id: string;
@@ -42,6 +47,8 @@ interface Product {
   detailsEn: string;
   fileSize?: string;
   downloadsCount: number;
+  availability: 'available' | 'request' | 'coming_soon';
+  downloadUrl?: string; // Set to a real hosted/public asset URL when ready
 }
 
 const PRODUCTS_DATA: Product[] = [
@@ -68,7 +75,8 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "يحتوي هذا الملف المالي الذكي على صفحات مخصصة للقيود اليومية العامة، وميزان المراجعة بالرصيد والمجاميع، وقائمة المركز المالي التفصيلية، وقائمة الأرباح والخسائر، وجدول التدفق النقدي الشامل (الطريقة غير المباشرة). تم تجهيزه بحماية الخلايا الحيوية لمنع مسح المعادلات الحسابية الدقيقة عن طريق الخطأ.",
     detailsEn: "This model includes journal entry forms, aggregate & balanced trial sheets, classified balance sheets, multi-step income statements, and indirect statement of cash flows. Embedded checks minimize ledger discrepancies, while core formula cells are protected to avoid accidental overwrites.",
     fileSize: "2.4 MB (Excel File)",
-    downloadsCount: 1420
+    downloadsCount: 1420,
+    availability: 'request'
   },
   {
     id: 'prod-vba-posting',
@@ -93,7 +101,8 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "تمت برمجة هذا المحرك خصيصاً للمحاسبين الذين يتعاملون مع كمية بيانات ضخمة يومياً. يمكنك ترحيل القيود من نموذج الإدخال السريع مباشرة إلى دفتر الأستاذ العام ودفاتر المساعدين بنقرة واحدة، مما يوفر أكثر من 90% من الوقت المستغرق في الإدخال اليدوي.",
     detailsEn: "Engineered specifically for financial experts dealing with massive record sets. Import and post raw batches to separate journals, control indices, and sub-ledgers with zero lag. Saves more than 90% of tedious administrative manual tasks.",
     fileSize: "1.1 MB (.xlsm)",
-    downloadsCount: 840
+    downloadsCount: 840,
+    availability: 'request'
   },
   {
     id: 'prod-tax-pdf',
@@ -118,7 +127,8 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "كتاب إلكتروني شامل ومحدث بالكامل تزامناً مع أحدث التعديلات والتعليمات التنفيذية لمصلحة الضرائب. يحتوي على جداول تلخيصية للشرائح الضريبية لكسب العمل، ومواعيد تقديم الإقرارات، ونسب خصم منبع الضرائب، ونماذج الطعن الضريبي القانونية.",
     detailsEn: "A high-quality interactive ebook completely aligned with the newest ministerial tax decrees. Features quick-reference summary tables for payroll tax brackets, legal filing deadlines, withholding taxes, and custom appeal formats.",
     fileSize: "8.5 MB (PDF Document)",
-    downloadsCount: 2210
+    downloadsCount: 2210,
+    availability: 'request'
   },
   {
     id: 'prod-pbi-dashboard',
@@ -143,7 +153,8 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "لوحة تفاعلية جاهزة للاستخدام من أجل إبهار فريق الإدارة والمستثمرين. تشتمل على قياس العائد على الاستثمار (ROI)، وتدفقات السيولة السريعة، وتوزيع الإيرادات جغرافياً أو حسب خطوط الإنتاج والخدمات. يتضمن الملف دليل فيديو قصير يوضح كيفية ربط مصادر البيانات الخاصة بك بدقائق.",
     detailsEn: "A polished desktop template ready to captivate senior executives and board members. Analyzes Return on Investment (ROI), quick cash assets, and sales distribution across products or locations. Includes a quick guide on connecting spreadsheets in minutes.",
     fileSize: "4.7 MB (.pbix File)",
-    downloadsCount: 650
+    downloadsCount: 650,
+    availability: 'request'
   },
   {
     id: 'prod-const-template',
@@ -168,7 +179,8 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "تم تصميم وهيكلة هذا النموذج ليتناسب مع الطبيعة المعقدة لشركات المقاولات والاستثمار العقاري. يسهل تتبع تكلفة كل مشروع بشكل منفصل (تكلفة المواد، تكلفة الأجور والمعدات، ومقاولي الباطن) لتحديد ربحية كل موقع على حدة بدقة متناهية ودون تداخل القيود.",
     detailsEn: "Designed specifically to demystify complex construction and real estate accounting structures. Tracks job-specific cost centers (materials, workforce, machinery, and subcontractors) to calculate the precise net margins of individual sites without overlap.",
     fileSize: "3.1 MB (Excel File)",
-    downloadsCount: 970
+    downloadsCount: 970,
+    availability: 'request'
   },
   {
     id: 'prod-hospital-template',
@@ -193,7 +205,8 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "حل مالي مبسط ومبتكر مصمم للعيادات الكبيرة والمستشفيات الصغيرة التي لا ترغب في تعقيدات البرامج الضخمة. يتميز بواجهة سهلة للغاية تمكن موظف الاستقبال أو المساعد الإداري من تسجيل الحالات اليومية والتحصيل بكفاءة وأمان تام.",
     detailsEn: "An innovative, streamlined tool tailored for private clinics and medical centers seeking a robust option over heavy enterprise systems. Simplified user flows allow desk receptionists to log diagnostic bills, collections, and shares seamlessly.",
     fileSize: "2.8 MB (Excel File)",
-    downloadsCount: 710
+    downloadsCount: 710,
+    availability: 'request'
   },
   {
     id: 'prod-budget-excel',
@@ -218,7 +231,8 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "تمت صياغة هذا النموذج المالي ليتيح للمؤسسات المتوسطة والصغيرة مراقبة موازنتها التقديرية بدقة. يمنحك لوحة مقارنة سهلة تظهر الفرق الفعلي بين النفقات والمخطط بالكامل، مما يساعدك على ترشيد الإنفاق ومعالجة الانحرافات قبل تراكمها.",
     detailsEn: "Structured to empower managers to gain total fiscal control. It matches physical expenditures with monthly projections, illustrating variance margins clearly to allow strategic corrections before cost spikes accumulate.",
     fileSize: "1.9 MB (Excel File)",
-    downloadsCount: 1120
+    downloadsCount: 1120,
+    availability: 'request'
   },
   {
     id: 'prod-sample-charts',
@@ -244,13 +258,15 @@ const PRODUCTS_DATA: Product[] = [
     detailsAr: "نشارككم هذه العينة المجانية لتقديم فكرة عن دقة وجودة المنتجات الرقمية لمركز إيليجا للخدمات المالية والمحاسبية. تشتمل على رسوم بيانية ممتازة ومعدلات مالية مرنة يمكنك تكييفها وتجربتها فوراً.",
     detailsEn: "We share this complimentary sample to demonstrate the exquisite quality and rigor behind Elijah Financial Services' digital assets. Experience modular charts and metrics that you can copy to your personal work immediately.",
     fileSize: "850 KB (Excel File)",
-    downloadsCount: 3500
+    downloadsCount: 3500,
+    availability: 'coming_soon'
   }
 ];
 
 export default function DigitalStore() {
   const { i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const { showToast } = useToast();
 
   // Local state for product search & category filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -270,12 +286,12 @@ export default function DigitalStore() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [buyProduct, setBuyProduct] = useState<Product | null>(null);
   
-  // Checkout Form States
+  // Inquiry Form States
   const [checkoutName, setCheckoutName] = useState('');
   const [checkoutEmail, setCheckoutEmail] = useState('');
   const [checkoutPhone, setCheckoutPhone] = useState('');
   const [checkoutSubmitted, setCheckoutSubmitted] = useState(false);
-  const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null);
+  const [preparedOrderUrl, setPreparedOrderUrl] = useState('');
 
   // Sync Wishlist to local storage
   const toggleWishlist = (productId: string) => {
@@ -311,43 +327,61 @@ export default function DigitalStore() {
     return matchesSearch && matchesCategory && matchesWishlist;
   });
 
-  // Simulate Instant PDF/Excel file download
-  const triggerDownloadSim = (product: Product) => {
-    setDownloadSuccess(product.id);
-    
-    // Simulate downloading by generating a dummy anchor with a text blob
-    try {
-      const dummyContent = `Elijah Financial Services - Digital Asset: ${product.titleEn}\nCategory: ${product.category}\nThis is a premium simulation package for educational purposes. For genuine file deployments, please contact our advisors.\nThank you!`;
-      const blob = new Blob([dummyContent], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `${product.id}_sample_by_elijah.txt`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } catch (err) {
-      console.error("Simulation download failed", err);
-    }
-
-    setTimeout(() => {
-      setDownloadSuccess(null);
-    }, 4000);
+  const buildOrderWhatsAppUrl = (product: Product): string => {
+    const title = isRtl ? product.titleAr : product.titleEn;
+    const price = isRtl ? `${product.priceEgp} ج.م` : `$${product.priceUsd}`;
+    const lines = isRtl
+      ? [
+          `مرحباً إيليجا، أود طلب المنتج الرقمي: "${title}"`,
+          `السعر المعروض: ${price}`,
+          ...(checkoutName.trim() ? [`الاسم: ${checkoutName.trim()}`] : []),
+          ...(checkoutPhone.trim() ? [`رقم الهاتف: ${checkoutPhone.trim()}`] : []),
+          ...(checkoutEmail.trim() ? [`البريد الإلكتروني: ${checkoutEmail.trim()}`] : []),
+          'يرجى تزويدي بتفاصيل التوفر وآلية الاستلام والدفع.',
+        ]
+      : [
+          `Hello ELIJAH, I would like to request the digital product: "${title}"`,
+          `Listed price: ${price}`,
+          ...(checkoutName.trim() ? [`Name: ${checkoutName.trim()}`] : []),
+          ...(checkoutPhone.trim() ? [`Phone: ${checkoutPhone.trim()}`] : []),
+          ...(checkoutEmail.trim() ? [`Email: ${checkoutEmail.trim()}`] : []),
+          'Please share availability, payment, and delivery details.',
+        ];
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const handleCheckoutSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!checkoutName || !checkoutPhone || !checkoutEmail) return;
+    if (!buyProduct) return;
+    if (!checkoutName.trim() || !checkoutPhone.trim()) {
+      showToast(
+        isRtl ? 'يرجى إدخال الاسم ورقم الهاتف قبل فتح واتساب.' : 'Please enter your name and phone number.',
+        'warning'
+      );
+      return;
+    }
 
+    const url = buildOrderWhatsAppUrl(buyProduct);
+    setPreparedOrderUrl(url);
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
     setCheckoutSubmitted(true);
-    setTimeout(() => {
-      // Auto close and reset
-      setBuyProduct(null);
-      setCheckoutSubmitted(false);
-      setCheckoutName('');
-      setCheckoutPhone('');
-      setCheckoutEmail('');
-    }, 3500);
+    if (opened) {
+      showToast(
+        isRtl
+          ? 'تم فتح واتساب بطلب المنتج — اضغط «إرسال» داخل التطبيق لإكمال طلبك.'
+          : 'WhatsApp opened with your product request — press Send inside WhatsApp to complete it.',
+        'info',
+        6500
+      );
+    } else {
+      showToast(
+        isRtl
+          ? 'تعذر فتح واتساب تلقائياً. استخدم زر «فتح واتساب الآن» بالأسفل.'
+          : 'Could not open WhatsApp automatically. Use the button below.',
+        'warning',
+        6500
+      );
+    }
   };
 
   return (
@@ -546,48 +580,45 @@ export default function DigitalStore() {
 
                   {/* Actions Footer */}
                   <div className="px-8 pb-8 pt-4 border-t border-slate-50 dark:border-slate-800/40 bg-slate-50/20 dark:bg-slate-900/10 shrink-0 space-y-3">
-                    
-                    {/* Primary Button: Buy Now or Instant Download if Free */}
-                    {product.isFree ? (
-                      <button
-                        onClick={() => triggerDownloadSim(product)}
-                        className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-4 rounded-2xl text-xs transition-all active:scale-95 shadow-md shadow-emerald-500/10 flex items-center justify-center gap-2 cursor-pointer border-none"
+                    {/* Primary Button based on real file availability */}
+                    {product.availability === 'available' && product.downloadUrl ? (
+                      <a
+                        href={product.downloadUrl}
+                        download
+                        className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-4 rounded-2xl text-xs transition-all active:scale-95 shadow-md shadow-emerald-500/10 flex items-center justify-center gap-2 cursor-pointer no-underline"
                       >
-                        <Download className={cn("w-4 h-4", downloadSuccess === product.id && "animate-bounce")} />
-                        <span>
-                          {downloadSuccess === product.id 
-                            ? (isRtl ? "جاري التحميل..." : "Downloading Asset...") 
-                            : (isRtl ? "تحميل فوري مجاني" : "Instant Free Download")}
-                        </span>
-                      </button>
+                        <Download className="w-4 h-4" />
+                        <span>{isRtl ? 'تنزيل الملف الآن' : 'Download File Now'}</span>
+                      </a>
+                    ) : product.availability === 'coming_soon' ? (
+                      <div className="w-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black py-3 px-4 rounded-2xl text-xs flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700">
+                        <Clock className="w-4 h-4 text-[#C69C4D]" />
+                        <span>{isRtl ? 'قريباً — الملف قيد التجهيز' : 'Coming Soon — File in Preparation'}</span>
+                      </div>
                     ) : (
                       <button
-                        onClick={() => setBuyProduct(product)}
+                        type="button"
+                        onClick={() => {
+                          setCheckoutSubmitted(false);
+                          setPreparedOrderUrl('');
+                          setBuyProduct(product);
+                        }}
                         className="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 px-4 rounded-2xl text-xs transition-all active:scale-95 shadow-lg shadow-violet-500/10 flex items-center justify-center gap-2 cursor-pointer border-none"
                       >
-                        <CreditCard className="w-4 h-4" />
-                        <span>{isRtl ? "شراء الآن" : "Buy Now"}</span>
+                        <MessageSquare className="w-4 h-4" />
+                        <span>{isRtl ? 'اطلب المنتج' : 'Request Product'}</span>
                       </button>
                     )}
 
-                    {/* Secondary Row: Preview and Download Sample */}
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        onClick={() => setSelectedProduct(product)}
-                        className="bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-neutral-200 border border-slate-200 dark:border-slate-700 font-bold py-2.5 px-3 rounded-xl text-[11px] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{isRtl ? "تفاصيل ومعاينة" : "Preview Details"}</span>
-                      </button>
-
-                      <button
-                        onClick={() => triggerDownloadSim(product)}
-                        className="bg-slate-50 hover:bg-slate-100 dark:bg-slate-950 dark:hover:bg-slate-800 text-slate-500 dark:text-neutral-400 border border-slate-150 dark:border-slate-800 font-bold py-2.5 px-3 rounded-xl text-[11px] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <Download className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{isRtl ? "تحميل عينة" : "Sample File"}</span>
-                      </button>
-                    </div>
+                    {/* Secondary Row: Preview Details */}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProduct(product)}
+                      className="w-full bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-neutral-200 border border-slate-200 dark:border-slate-700 font-bold py-2.5 px-3 rounded-xl text-[11px] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-slate-400" />
+                      <span>{isRtl ? 'تفاصيل ومواصفات المنتج' : 'Product Specifications'}</span>
+                    </button>
                   </div>
                 </motion.div>
               );
@@ -709,27 +740,33 @@ export default function DigitalStore() {
                   </div>
 
                   <div className="flex gap-2 w-full sm:w-auto">
-                    {selectedProduct.isFree ? (
-                      <button
-                        onClick={() => {
-                          triggerDownloadSim(selectedProduct);
-                          setSelectedProduct(null);
-                        }}
-                        className="flex-1 sm:flex-initial bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-6 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer border-none"
+                    {selectedProduct.availability === 'available' && selectedProduct.downloadUrl ? (
+                      <a
+                        href={selectedProduct.downloadUrl}
+                        download
+                        className="flex-1 sm:flex-initial bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-6 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer no-underline"
                       >
                         <Download className="w-4 h-4" />
-                        <span>{isRtl ? "تحميل فوري" : "Download Now"}</span>
-                      </button>
+                        <span>{isRtl ? 'تنزيل الملف' : 'Download File'}</span>
+                      </a>
+                    ) : selectedProduct.availability === 'coming_soon' ? (
+                      <div className="flex-1 sm:flex-initial bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-black py-3 px-6 rounded-xl text-xs flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700">
+                        <Clock className="w-4 h-4 text-[#C69C4D]" />
+                        <span>{isRtl ? 'قريباً' : 'Coming Soon'}</span>
+                      </div>
                     ) : (
                       <button
+                        type="button"
                         onClick={() => {
+                          setCheckoutSubmitted(false);
+                          setPreparedOrderUrl('');
                           setBuyProduct(selectedProduct);
                           setSelectedProduct(null);
                         }}
                         className="flex-1 sm:flex-initial bg-violet-600 hover:bg-violet-700 text-white font-black py-3 px-6 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer border-none"
                       >
-                        <CreditCard className="w-4 h-4" />
-                        <span>{isRtl ? "اقتناء وتفعيل الملف" : "Purchase License"}</span>
+                        <MessageSquare className="w-4 h-4" />
+                        <span>{isRtl ? 'اطلب المنتج عبر واتساب' : 'Request via WhatsApp'}</span>
                       </button>
                     )}
                   </div>
@@ -770,13 +807,13 @@ export default function DigitalStore() {
               <div className="space-y-6">
                 <div>
                   <span className="text-[10px] font-black tracking-widest text-violet-600 dark:text-violet-400 uppercase">
-                    {isRtl ? "بوابة الدفع الآمن والتسليم الفوري" : "Secure Digital Delivery Gateway"}
+                    {isRtl ? 'طلب المنتج عبر واتساب' : 'Request Product via WhatsApp'}
                   </span>
                   <h3 className="text-xl font-black text-slate-900 dark:text-white mt-1">
                     {isRtl ? buyProduct.titleAr : buyProduct.titleEn}
                   </h3>
                   <div className="mt-2 text-xs font-semibold text-slate-400">
-                    {isRtl ? "سعر الملف: " : "Item Total: "}
+                    {isRtl ? 'السعر المعروض: ' : 'Listed Price: '}
                     <span className="text-violet-600 font-black text-sm">
                       {isRtl ? `${buyProduct.priceEgp} ج.م` : `$${buyProduct.priceUsd}`}
                     </span>
@@ -787,107 +824,106 @@ export default function DigitalStore() {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="py-12 text-center space-y-4"
+                    className="py-6 text-center space-y-4"
                   >
-                    <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto text-2xl font-black shadow-inner">
-                      ✓
+                    <div className="w-16 h-16 bg-[#25D366]/15 text-[#128C7E] dark:text-[#25D366] rounded-full flex items-center justify-center mx-auto">
+                      <MessageSquare className="w-8 h-8" />
                     </div>
                     <div className="space-y-2">
-                      <h4 className="text-xl font-bold text-slate-900 dark:text-white">
-                        {isRtl ? "تمت عملية الشراء بنجاح!" : "Purchase Successfully Processed!"}
+                      <h4 className="text-lg font-black text-slate-900 dark:text-white">
+                        {isRtl ? 'تم تجهيز طلبك في واتساب' : 'Your Request Is Ready in WhatsApp'}
                       </h4>
-                      <p className="text-sm text-slate-500 dark:text-neutral-400 font-medium">
-                        {isRtl 
-                          ? "تم توليد رابط تحميل نسختك الرقمية وإرسالها لبريدك الإلكتروني، بالإضافة لإخطار المحاسب روبير رأفت لتوفير كود التفعيل ومساعدتك." 
-                          : "Your download link has been generated and sent to your email, and Elijah's team has been notified for key activation support."}
+                      <p className="text-xs text-slate-500 dark:text-neutral-400 font-medium leading-relaxed">
+                        {isRtl
+                          ? 'لم يتم خصم أي مبلغ أو إرسال رابط بريد إلكتروني. يرجى الضغط على «إرسال» داخل محادثة واتساب للتنسيق مع فريق إيليجا حول الدفع واستلام الملف.'
+                          : 'No payment was charged and no email link was sent. Please press Send inside WhatsApp to coordinate payment and delivery with our team.'}
                       </p>
+                    </div>
+                    <div className="flex flex-col gap-2 pt-2">
+                      {preparedOrderUrl && (
+                        <a
+                          href={preparedOrderUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full bg-[#25D366] hover:bg-[#1fb858] text-[#0B1B3B] font-black py-3 rounded-xl text-sm flex items-center justify-center gap-2 no-underline"
+                        >
+                          <MessageSquare className="w-4 h-4" />
+                          <span>{isRtl ? 'فتح واتساب الآن' : 'Open WhatsApp Now'}</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBuyProduct(null);
+                          setCheckoutSubmitted(false);
+                          setPreparedOrderUrl('');
+                        }}
+                        className="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold py-2.5 rounded-xl text-xs cursor-pointer border-none"
+                      >
+                        {isRtl ? 'إغلاق' : 'Close'}
+                      </button>
                     </div>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleCheckoutSubmit} className="space-y-4">
-                    
-                    {/* User Name */}
                     <div className="space-y-1.5">
                       <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
-                        {isRtl ? "اسم المشتري *" : "Customer Name *"}
+                        {isRtl ? 'اسم العميل *' : 'Customer Name *'}
                       </label>
                       <input
                         type="text"
                         required
                         value={checkoutName}
                         onChange={(e) => setCheckoutName(e.target.value)}
-                        placeholder={isRtl ? "مثال: أستاذ روبير رأفت" : "e.g., Robert Raafat"}
+                        placeholder={isRtl ? 'أدخل اسمك الكامل' : 'Enter your full name'}
                         className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-violet-500 text-slate-900 dark:text-neutral-100 transition-colors"
                       />
                     </div>
 
-                    {/* User Email */}
                     <div className="space-y-1.5">
                       <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
-                        {isRtl ? "البريد الإلكتروني لارسال الملف *" : "Delivery Email Address *"}
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={checkoutEmail}
-                        onChange={(e) => setCheckoutEmail(e.target.value)}
-                        placeholder="e.g., robert.raafat.86@gmail.com"
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-violet-500 text-slate-900 dark:text-neutral-100 transition-colors"
-                      />
-                    </div>
-
-                    {/* User Phone */}
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
-                        {isRtl ? "رقم الهاتف / الواتساب للتفعيل *" : "Phone / WhatsApp for Activation *"}
+                        {isRtl ? 'رقم الهاتف / الواتساب *' : 'Phone / WhatsApp *'}
                       </label>
                       <input
                         type="tel"
                         required
                         value={checkoutPhone}
                         onChange={(e) => setCheckoutPhone(e.target.value)}
-                        placeholder={isRtl ? "مثال: 01208538580" : "e.g., +20 1208538580"}
+                        placeholder="01XXXXXXXXX"
                         className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-violet-500 text-slate-900 dark:text-neutral-100 transition-colors"
                       />
                     </div>
 
-                    {/* Disclaimer block */}
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-black text-slate-600 dark:text-neutral-300">
+                        {isRtl ? 'البريد الإلكتروني (اختياري)' : 'Email Address (Optional)'}
+                      </label>
+                      <input
+                        type="email"
+                        value={checkoutEmail}
+                        onChange={(e) => setCheckoutEmail(e.target.value)}
+                        placeholder="name@company.com"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-150 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-violet-500 text-slate-900 dark:text-neutral-100 transition-colors"
+                      />
+                    </div>
+
                     <div className="p-3 bg-violet-50/50 dark:bg-violet-950/25 border border-violet-100/40 rounded-xl text-[10px] text-slate-500 dark:text-neutral-400 font-bold flex items-start gap-2 leading-relaxed">
                       <Info className="w-4 h-4 text-violet-500 shrink-0 mt-0.5" />
                       <span>
-                        {isRtl 
-                          ? "بالشراء، ستحصل على نسخة مبرمجة أصلية ومفتوحة المصدر بالكامل مع كفالة دعم وتحديثات ماليّة وتقنيّة مجانية لمدة سنة كاملة." 
-                          : "Includes lifetime product updates, personal customization support, and direct financial advisory assistance for 1 full year."}
+                        {isRtl
+                          ? 'لا توجد بوابة دفع إلكترونية مفعّلة حالياً. سيتم تجهيز طلبك لفتحه في واتساب والتنسيق المباشر حول التوفر وطريقة الاستلام.'
+                          : 'No online payment gateway is active yet. Submitting opens WhatsApp so you can confirm availability and delivery directly.'}
                       </span>
                     </div>
 
-                    {/* Checkout Buttons */}
-                    <div className="flex flex-col gap-2 pt-4">
-                      
-                      {/* Secure Checkout Button */}
-                      <button
-                        type="submit"
-                        className="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border-none shadow-md shadow-violet-500/10"
-                      >
-                        <CreditCard className="w-4 h-4" />
-                        <span>{isRtl ? "إتمام الشراء الآمن" : "Proceed Secure Checkout"}</span>
-                      </button>
-
-                      {/* Direct Buy WhatsApp query */}
-                      <a
-                        href={`https://wa.me/201208538580?text=${encodeURIComponent(
-                          isRtl 
-                            ? `مرحباً، أود اقتناء المنتج الرقمي المبرمج "${buyProduct.titleAr}" باسم: ${checkoutName || 'روبير رأفت'} وهاتف: ${checkoutPhone || '01208538580'} وبريد: ${checkoutEmail || 'robert.raafat.86@gmail.com'}. أرجو تزويدي بتفاصيل التفعيل والتحويل.`
-                            : `Hello, I want to buy your digital product "${buyProduct.titleEn}" for: ${checkoutName || 'Robert Raafat'}, phone: ${checkoutPhone || '01208538580'}, and email: ${checkoutEmail || 'robert.raafat.86@gmail.com'}. Please let me know how to proceed.`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full bg-[#25D366] hover:bg-[#20ba59] text-white font-black py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer no-underline text-center"
-                      >
-                        <MessageSquare className="w-4 h-4" />
-                        <span>{isRtl ? "شراء وتفعيل فوري عبر واتساب" : "Buy instantly on WhatsApp"}</span>
-                      </a>
-                    </div>
+                    <button
+                      type="submit"
+                      className="w-full bg-[#25D366] hover:bg-[#1fb858] text-[#0B1B3B] font-black py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border-none shadow-sm"
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                      <span>{isRtl ? 'اطلب المنتج عبر واتساب' : 'Request Product on WhatsApp'}</span>
+                    </button>
                   </form>
                 )}
               </div>

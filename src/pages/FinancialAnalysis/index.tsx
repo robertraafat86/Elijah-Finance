@@ -20,7 +20,7 @@ import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import { FINANCIAL_ANALYSIS_DATA } from '../../data/financialAnalysis';
 import DynamicGallery from '../../components/DynamicGallery';
-import { getDirectDriveUrl } from '../../services/driveService';
+import { SECTOR_IMAGES } from '../../services/driveService';
 
 const iconMap: { [key: string]: React.ReactNode } = {
   liquidity: <Droplets className="w-8 h-8" />,
@@ -48,14 +48,14 @@ export default function FinancialAnalysis() {
     <div className="pb-24">
       {/* Hero Section */}
       <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-slate-50 -z-10" />
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-blue-600/5 blur-3xl -z-10" />
+        <div className="absolute inset-0 bg-slate-50 dark:bg-[#071126] -z-10" />
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-[#C69C4D]/10 blur-3xl -z-10" />
         
-        <div className="container mx-auto px-6 text-center space-y-8">
+        <div className="container mx-auto px-6 text-center space-y-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 px-4 py-2 bg-blue-50 rounded-full text-blue-600 font-black text-xs uppercase tracking-widest shadow-sm"
+            className="inline-flex items-center gap-3 px-4 py-2 bg-blue-50 dark:bg-[#132A54] rounded-full text-blue-600 dark:text-[#DFB86B] font-black text-xs uppercase tracking-widest shadow-sm"
           >
             <BarChart className="w-4 h-4" />
             أدوات التحليل المتقدم
@@ -65,17 +65,17 @@ export default function FinancialAnalysis() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-slate-900 leading-tight"
+            className="text-[1.7rem] sm:text-[2rem] md:text-[2.45rem] font-extrabold text-slate-900 dark:text-white leading-tight"
           >
             التحليل المالي <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">من الأرقام إلى القرارات</span>
+            <span className="gradient-text">من الأرقام إلى القرارات</span>
           </motion.h1>
           
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-slate-500 max-w-3xl mx-auto text-lg md:text-xl font-medium leading-relaxed"
+            className="text-slate-600 dark:text-slate-300 max-w-3xl mx-auto text-base md:text-lg font-medium leading-relaxed"
           >
             استكشف مجموعتنا من أدوات التحليل المالي التعليمية والعملية. تعلم كيفية قراءة وفهم القوائم المالية باستخدام أدق المعايير والمؤشرات العالمية.
           </motion.p>
@@ -83,25 +83,30 @@ export default function FinancialAnalysis() {
       </section>
 
       {/* Visual Framework Section */}
-      <section className="container mx-auto px-6 -mt-12 mb-20 pointer-events-none relative z-20">
+      <section className="container mx-auto px-4 sm:px-6 -mt-10 mb-16 pointer-events-none relative z-20">
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-[3rem] p-4 md:p-8 border border-white shadow-2xl shadow-blue-900/10 max-w-5xl mx-auto overflow-hidden pointer-events-auto"
+          className="bg-white dark:bg-[#0D1B36] rounded-3xl p-4 md:p-8 border border-[#E2E6EE] dark:border-[#1E2F52] shadow-2xl max-w-5xl mx-auto overflow-hidden pointer-events-auto"
         >
           <div className="relative group">
-            <div className="absolute inset-0 bg-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2rem]" />
             <img 
               src="https://drive.google.com/uc?export=download&id=1M1WxYIFZjGFhu0ompvAKNe2os4L5NlCj" 
               alt={isRtl ? "خريطة المفاهيم التفصيلية للتحليل المالي والنسب المالية وتحليل القوائم المالية" : "Detailed concept mind map for Financial Analysis and Financial Ratios"} 
-              className="w-full h-auto rounded-[2rem] shadow-sm transform group-hover:scale-[1.01] transition-transform duration-700"
+              className="w-full h-auto rounded-2xl shadow-sm transform group-hover:scale-[1.01] transition-transform duration-700"
               referrerPolicy="no-referrer"
               loading="lazy"
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (img.src !== SECTOR_IMAGES.taxFinancialAnalysis) {
+                  img.src = SECTOR_IMAGES.taxFinancialAnalysis;
+                }
+              }}
             />
           </div>
-          <div className="mt-8 text-center">
-            <h2 className="text-xl font-black text-slate-900 flex items-center justify-center gap-2">
+          <div className="mt-6 text-center">
+            <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center justify-center gap-2">
               <div className="w-8 h-1 bg-blue-600 rounded-full" />
               {isRtl ? 'خارطة طريق التحليل المالي الشامل' : 'Comprehensive Financial Analysis Roadmap'}
               <div className="w-8 h-1 bg-blue-600 rounded-full" />

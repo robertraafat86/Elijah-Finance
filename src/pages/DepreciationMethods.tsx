@@ -58,31 +58,31 @@ export default function DepreciationMethods() {
         <div className="container mx-auto px-6">
           <div className={cn("flex flex-col md:flex-row justify-between items-start gap-8", isRtl ? "md:flex-row-reverse" : "")}>
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 dark:bg-[#132A54] text-indigo-700 dark:text-[#DFB86B] rounded-full text-xs font-bold mb-5">
                 <BookOpen className="w-4 h-4" />
                 {t('knowledge_bank.title')}
               </div>
-              <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
+              <h1 className="text-[1.7rem] sm:text-[2rem] md:text-[2.45rem] font-extrabold text-slate-900 dark:text-white mb-5 leading-tight">
                 {t('depreciation_page.title')}
               </h1>
-              <p className="text-xl text-slate-600 leading-relaxed">
+              <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                 {t('depreciation_page.subtitle')}
               </p>
             </div>
             
-            <div className="flex gap-3 shrink-0">
+            <div className="flex flex-wrap gap-3 shrink-0">
               <button 
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"
+                className="inline-flex items-center gap-2 bg-slate-900 dark:bg-[#C69C4D] text-white dark:text-[#0B1B3B] px-5 py-2.5 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-[#DFB86B] transition-all shadow-sm text-sm cursor-pointer"
               >
-                <Printer className="w-5 h-5" />
+                <Printer className="w-4 h-4" />
                 {t('common.print_btn')}
               </button>
               <button 
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 bg-white text-slate-900 border border-slate-200 px-6 py-3 rounded-xl font-bold hover:bg-slate-50 transition-all"
+                className="inline-flex items-center gap-2 bg-white dark:bg-[#0D1B36] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-[#1E2F52] px-5 py-2.5 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-[#132A54] transition-all text-sm cursor-pointer"
               >
-                <Download className="w-5 h-5" />
+                <Download className="w-4 h-4" />
                 {t('common.download_pdf')}
               </button>
             </div>

@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import AdsRenderer from '../components/AdsRenderer';
+import { useToast } from '../components/ToastProvider';
 
 // Types for Blog
 interface Author {
@@ -197,6 +198,7 @@ const INITIAL_ARTICLES: Article[] = [
 export default function ProfessionalBlog() {
   const { i18n, t } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const { showToast } = useToast();
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
 
@@ -438,7 +440,10 @@ export default function ProfessionalBlog() {
   const handleCreateArticle = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newArtTitleAr || !newArtTitleEn || !newArtContentAr || !newArtContentEn) {
-      alert(isRtl ? 'يرجى كتابة العنوان والمحتوى باللغتين أولاً' : 'Please complete Titles and Contents in both languages.');
+      showToast(
+        isRtl ? 'يرجى كتابة العنوان والمحتوى باللغتين أولاً.' : 'Please complete titles and contents in both languages.',
+        'warning'
+      );
       return;
     }
 
